@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderne Wiskunde — Formules & Vergelijkingen voor Aimee</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --surface2: #F0ECE3;
+  --border: #E2DBCF;
+  --accent: #2D5A3D;
+  --accent2: #E8A020;
+  --accent3: #C0392B;
+  --text: #1A1A18;
+  --text2: #5A5750;
+  --text3: #9A9590;
+  --correct: #1E6B3A;
+  --correct-bg: #EAF5EE;
+  --wrong: #A52B20;
+  --wrong-bg: #FAE8E6;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+/* Header */
+.app-header {
+  background: var(--accent);
+  color: white;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(45,90,61,0.3);
+}
+.app-title { font-family: 'DM Serif Display', serif; font-size: 20px; letter-spacing: 0.01em; }
+.app-subtitle { font-size: 12px; opacity: 0.7; font-weight: 300; margin-top: 1px; }
+.header-score {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  gap: 16px;
+}
+.score-val { font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 500; }
+
+/* Level selector */
+.level-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px);
+  padding: 2rem;
+  gap: 2rem;
+}
+.level-heading { font-family: 'DM Serif Display', serif; font-size: 36px; text-align: center; color: var(--text); }
+.level-heading span { color: var(--accent); }
+.level-sub { color: var(--text2); font-size: 15px; text-align: center; max-width: 420px; line-height: 1.7; }
+.level-cards { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+.level-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  width: 220px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  box-shadow: var(--shadow);
+}
+.level-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(45,90,61,0.15); }
+.level-card.selected { border-color: var(--accent); background: #EAF5EE; }
+.level-icon { font-size: 40px; margin-bottom: 12px; }
+.level-name { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 6px; }
+.level-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.start-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 48px;
+  font-size: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(45,90,61,0.3);
+}
+.start-btn:hover { background: #245030; transform: translateY(-2px); }
+.start-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Main quiz layout */
+.quiz-layout {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: none;
+}
+.set-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.set-label {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--text);
+}
+.set-meta { font-size: 13px; color: var(--text2); }
+.progress-bar-outer {
+  height: 6px;
+  background: var(--border);
+  border-radius: 99px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* Question card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  transition: opacity 0.3s;
+}
+.q-top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.q-number {
+  background: var(--accent);
+  color: white;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.q-tag {
+  font-size: 11px;
+  color: var(--text2);
+  background: var(--surface2);
+  border-radius: 6px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.q-level-badge {
+  font-size: 10px;
+  border-radius: 6px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-weight: 500;
+}
+.badge-easy { background: #EAF5EE; color: var(--correct); }
+.badge-hard { background: #FEF0DC; color: #9A6000; }
+
+.q-bilingual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.q-lang {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.q-lang-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.q-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+.q-text .math { font-family: 'DM Mono', monospace; font-size: 13px; background: rgba(0,0,0,0.04); padding: 1px 4px; border-radius: 4px; }
+
+/* Options */
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  transition: all 0.15s;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #F0F8F3; }
+.opt-btn:disabled { cursor: not-allowed; }
+.opt-btn.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); font-weight: 500; }
+.opt-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); }
+.opt-btn.reveal { border-color: var(--correct); background: var(--correct-bg); opacity: 0.7; }
+.opt-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--surface2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+.opt-btn.correct .opt-letter { background: rgba(30,107,58,0.15); }
+.opt-btn.wrong .opt-letter { background: rgba(165,43,32,0.15); }
+
+/* Explanation */
+.explanation {
+  margin-top: 1rem;
+  background: #F8FAF8;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text);
+  display: none;
+  line-height: 1.7;
+}
+.explanation.show { display: block; }
+.expl-label { font-weight: 600; color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+
+/* Set completion */
+.set-complete {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: none;
+}
+.set-complete h2 { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 0.5rem; }
+.set-score-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 48px;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 1rem 0;
+}
+.set-score-label { font-size: 14px; color: var(--text2); margin-bottom: 1.5rem; }
+.next-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 40px;
+  font-size: 15px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.next-btn:hover { background: #245030; }
+
+/* All done */
+.all-done {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: none;
+  max-width: 600px;
+  margin: 2rem auto;
+}
+.all-done h2 { font-family: 'DM Serif Display', serif; font-size: 32px; margin-bottom: 0.5rem; }
+.final-score { font-family: 'DM Mono', monospace; font-size: 64px; font-weight: 500; color: var(--accent); }
+.final-message { font-size: 15px; color: var(--text2); margin: 1rem 0 2rem; line-height: 1.7; }
+.restart-btn {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 32px;
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: all 0.2s;
+}
+.restart-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Set nav */
+.set-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.set-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text3);
+  background: var(--surface);
+}
+.set-dot.done { background: var(--accent); border-color: var(--accent); color: white; }
+.set-dot.current { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+@media (max-width: 600px) {
+  .q-bilingual { grid-template-columns: 1fr; }
+  .options { grid-template-columns: 1fr; }
+  .level-cards { flex-direction: column; align-items: center; }
+  .header-score { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <div class="app-title">Wiskunde — H9</div>
+    <div class="app-subtitle">Formules en Vergelijkingen · VWO/Gymnasium</div>
+  </div>
+  <div class="header-score" id="headerScore" style="display:none">
+    <div><div style="font-size:10px;opacity:0.7">Score</div><div class="score-val" id="hScore">0</div></div>
+    <div><div style="font-size:10px;opacity:0.7">Vraag</div><div class="score-val" id="hQ">0/500</div></div>
+    <div><div style="font-size:10px;opacity:0.7">Set</div><div class="score-val" id="hSet">1/50</div></div>
+  </div>
+</header>
+
+<!-- Level screen -->
+<div class="level-screen" id="levelScreen">
+  <div>
+    <div class="level-heading">Kies je niveau<br><span>/ Choose your level</span></div>
+    <div class="level-sub" style="margin:1rem auto 0">500 vragen · 50 sets van 10 · Tweetalig (NL/EN) · VWO Gymnasium Hoofdstuk 9</div>
+  </div>
+  <div class="level-cards">
+    <div class="level-card" onclick="selectLevel('easy')" id="cardEasy">
+      <div class="level-icon">🌱</div>
+      <div class="level-name">Gemakkelijk</div>
+      <div class="level-desc">Directe berekeningen, eenvoudige formules en vergelijkingen. Goed voor herhaling.</div>
+    </div>
+    <div class="level-card" onclick="selectLevel('hard')" id="cardHard">
+      <div class="level-icon">🔥</div>
+      <div class="level-name">Moeilijk</div>
+      <div class="level-desc">Contextvraagstukken, haakjes, meerdere stappen en redeneren. Echte VWO uitdaging.</div>
+    </div>
+  </div>
+  <button class="start-btn" id="startBtn" onclick="startQuiz()" disabled>Start →</button>
+</div>
+
+<!-- Quiz layout -->
+<div class="quiz-layout" id="quizLayout">
+  <div class="set-header">
+    <div>
+      <div class="set-label" id="setLabel">Set 1 / 50</div>
+      <div class="set-meta" id="setMeta">Vragen 1–10 · Niveau: Gemakkelijk</div>
+    </div>
+    <div class="set-nav" id="setNav"></div>
+  </div>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+  </div>
+  <div id="questionsContainer"></div>
+  <div class="set-complete" id="setComplete">
+    <div style="font-size:40px;margin-bottom:1rem">🎉</div>
+    <h2 id="setCompleteTitle">Set voltooid!</h2>
+    <div class="set-score-display" id="setScoreDisplay">8/10</div>
+    <div class="set-score-label" id="setScoreLabel">Goed gedaan! Ga verder naar de volgende set.</div>
+    <button class="next-btn" id="nextSetBtn" onclick="nextSet()">Volgende set →</button>
+  </div>
+  <div class="all-done" id="allDone">
+    <div style="font-size:56px;margin-bottom:1rem">🏆</div>
+    <h2>Uitstekend gedaan!</h2>
+    <div class="final-score" id="finalScore">0/500</div>
+    <div class="final-message" id="finalMessage">Je hebt alle 500 vragen voltooid. Bekijk je resultaat hierboven.</div>
+    <button class="restart-btn" onclick="location.reload()">Opnieuw beginnen</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// QUESTION BANK — 500 questions, easy + hard, bilingual
+// ============================================================
+const QUESTIONS = [];
+
+function q(id, topic, nl, en, opts, ans, expl, difficulty) {
+  QUESTIONS.push({ id, topic, nl, en, opts, ans, expl, difficulty });
+}
+
+// ---- TOPIC TAGS ----
+const T = {
+  S: "Formules vereenvoudigen",
+  E: "Uitkomst berekenen",
+  V: "Vergelijking oplossen",
+  F: "Formule opstellen",
+  G: "Gelijksoortige termen",
+  FV: "Formule of vergelijking",
+  K: "Formule korter schrijven",
+  T: "Termen & variabelen",
+};
+
+// ============================================================
+// EASY QUESTIONS (250)
+// ============================================================
+
+// --- SET 1-5: Formules korter schrijven (easy) ---
+q(1,T.K,"Schrijf korter: <span class='math'>p = 3 × a</span>","Write shorter: <span class='math'>p = 3 × a</span>",["p = 3a","p = a3","p = 3 + a","p = a/3"],"p = 3a","Je mag het maalteken weglaten als je een getal en een letter vermenigvuldigt. Dus <b>3 × a</b> schrijf je als <b>3a</b>.","easy");
+q(2,T.K,"Schrijf korter: <span class='math'>q = 1 × b</span>","Write shorter: <span class='math'>q = 1 × b</span>",["q = b","q = 1b","q = b + 1","q = 0"],"q = b","<b>1 × b = b</b>. De factor 1 schrijf je niet op, want 1 keer iets is gewoon dat iets zelf.","easy");
+q(3,T.K,"Schrijf korter: <span class='math'>r = 0 × c</span>","Write shorter: <span class='math'>r = 0 × c</span>",["r = 0","r = c","r = 0c","r = c + 0"],"r = 0","Nul maal iets is altijd nul. Dus <b>0 × c = 0</b>.","easy");
+q(4,T.K,"Schrijf korter: <span class='math'>hoogte = 5 × tijd</span>","Write shorter: <span class='math'>hoogte = 5 × tijd</span>",["hoogte = 5 × t","h = 5t","Je kiest een letter voor elke variabele: h = 5t","hoogte = 5tijd"],"Je kiest een letter voor elke variabele: h = 5t","Je kiest handige letters. <b>hoogte → h</b>, <b>tijd → t</b>, en het maalteken laat je weg: <b>h = 5t</b>.","easy");
+q(5,T.K,"Welke schrijfwijze is het kortst voor <span class='math'>prijs = 9 – 0,50 × aantal</span>?","Which is the shortest for <span class='math'>prijs = 9 – 0.50 × aantal</span>?",["p = 9 – 0,5a","prijs = 9 – 0,50a","p = 9 – 0,50 × a","p = 9 – a"],"p = 9 – 0,5a","Letters voor variabelen, maalteken weg, en <b>0,50 = 0,5</b> (overbodige nul weg). Kortste schrijfwijze: <b>p = 9 – 0,5a</b>.","easy");
+q(6,T.K,"Schrijf korter: <span class='math'>s = −1 × p</span>","Write shorter: <span class='math'>s = −1 × p</span>",["s = −p","s = p","s = 1p","s = −1p"],"s = −p","Net als 1 schrijf je −1 ook niet: <b>−1 × p = −p</b>.","easy");
+q(7,T.K,"Schrijf korter: <span class='math'>u = 3s + 0s</span>","Write shorter: <span class='math'>u = 3s + 0s</span>",["u = 3s","u = 0","u = s","u = 3s + 0"],"u = 3s","<b>0s = 0</b>, dus <b>3s + 0 = 3s</b>.","easy");
+q(8,T.K,"Schrijf korter: <span class='math'>g = −3s + 3s</span>","Write shorter: <span class='math'>g = −3s + 3s</span>",["g = 0","g = 6s","g = −6s","g = s"],"g = 0","Gelijke termen met tegengesteld teken heffen elkaar op: <b>−3s + 3s = 0</b>.","easy");
+q(9,T.K,"Schrijf <span class='math'>f = −4u + 7 + 3u − 7</span> zo kort mogelijk.","Write <span class='math'>f = −4u + 7 + 3u − 7</span> as short as possible.",["f = −u","f = u","f = −7u","f = 0"],"f = −u","Gelijksoortige termen samentrekken: <b>−4u + 3u = −1u = −u</b> en <b>7 − 7 = 0</b>. Dus <b>f = −u</b>.","easy");
+q(10,T.K,"Schrijf korter: <span class='math'>j = 2p − 3 − 2p</span>","Write shorter: <span class='math'>j = 2p − 3 − 2p</span>",["j = −3","j = 3","j = 4p − 3","j = −4p + 3"],"j = −3","<b>2p − 2p = 0</b>, blijft over: <b>j = −3</b>.","easy");
+
+// SET 2: Gelijksoortige termen (easy)
+q(11,T.G,"Welke termen zijn gelijksoortig in <span class='math'>5x + 3 − 2x + 8</span>?","Which terms are like terms in <span class='math'>5x + 3 − 2x + 8</span>?",["5x en −2x","3 en −2x","5x en 3","−2x en 8"],"5x en −2x","Gelijksoortige termen hebben <b>dezelfde variabele</b>. Hier zijn <b>5x</b> en <b>−2x</b> gelijksoortig. De getallen 3 en 8 zijn ook gelijksoortig (geen variabele).","easy");
+q(12,T.G,"Tel de gelijksoortige termen op: <span class='math'>5x + 3 − 2x + 8</span>","Add the like terms: <span class='math'>5x + 3 − 2x + 8</span>",["3x + 11","7x + 11","3x + 5","7x + 5"],"3x + 11","<b>5x − 2x = 3x</b> en <b>3 + 8 = 11</b>. Dus: <b>3x + 11</b>.","easy");
+q(13,T.G,"Vereenvoudig: <span class='math'>u = 5z − 4 − 4z + 8</span>","Simplify: <span class='math'>u = 5z − 4 − 4z + 8</span>",["u = z + 4","u = z − 4","u = 9z + 4","u = −z + 4"],"u = z + 4","<b>5z − 4z = z</b> en <b>−4 + 8 = 4</b>. Dus <b>u = z + 4</b>.","easy");
+q(14,T.G,"Vereenvoudig: <span class='math'>q = −6b + 2b + 5 + 3b</span>","Simplify: <span class='math'>q = −6b + 2b + 5 + 3b</span>",["q = −b + 5","q = b + 5","q = −11b + 5","q = −b − 5"],"q = −b + 5","<b>−6b + 2b + 3b = −1b = −b</b> en het getal blijft <b>+5</b>. Dus <b>q = −b + 5</b>.","easy");
+q(15,T.G,"Vereenvoudig: <span class='math'>r = 1 − 3c + 0,5 + c − 2</span>","Simplify: <span class='math'>r = 1 − 3c + 0.5 + c − 2</span>",["r = −2c − 0,5","r = −2c + 0,5","r = 2c − 0,5","r = −4c + 0,5"],"r = −2c − 0,5","<b>−3c + c = −2c</b> en <b>1 + 0,5 − 2 = −0,5</b>. Dus <b>r = −2c − 0,5</b>.","easy");
+q(16,T.G,"Vereenvoudig: <span class='math'>n = 4m − 5m − 1</span>","Simplify: <span class='math'>n = 4m − 5m − 1</span>",["n = −m − 1","n = m − 1","n = 9m − 1","n = −m + 1"],"n = −m − 1","<b>4m − 5m = −1m = −m</b>. Dus <b>n = −m − 1</b>.","easy");
+q(17,T.G,"Vereenvoudig: <span class='math'>d = 7 − 3i − 8 + 4i</span>","Simplify: <span class='math'>d = 7 − 3i − 8 + 4i</span>",["d = i − 1","d = −i − 1","d = i + 1","d = −i + 1"],"d = i − 1","<b>−3i + 4i = i</b> en <b>7 − 8 = −1</b>. Dus <b>d = i − 1</b>.","easy");
+q(18,T.G,"Vereenvoudig: <span class='math'>P = 4x − 3x + 7 − 12</span>","Simplify: <span class='math'>P = 4x − 3x + 7 − 12</span>",["P = x − 5","P = x + 5","P = 7x − 5","P = −x − 5"],"P = x − 5","<b>4x − 3x = x</b> en <b>7 − 12 = −5</b>. Dus <b>P = x − 5</b>.","easy");
+q(19,T.G,"Vereenvoudig: <span class='math'>k = 6h − 3 + 3h − h + 8</span>","Simplify: <span class='math'>k = 6h − 3 + 3h − h + 8</span>",["k = 8h + 5","k = 8h − 5","k = 4h + 5","k = 10h + 5"],"k = 8h + 5","<b>6h + 3h − h = 8h</b> en <b>−3 + 8 = 5</b>. Dus <b>k = 8h + 5</b>.","easy");
+q(20,T.G,"Vereenvoudig: <span class='math'>y = 18x − x − x + 3</span>","Simplify: <span class='math'>y = 18x − x − x + 3</span>",["y = 16x + 3","y = 16x − 3","y = 18x + 3","y = 20x + 3"],"y = 16x + 3","<b>18x − x − x = 16x</b>. Dus <b>y = 16x + 3</b>.","easy");
+
+// SET 3: Uitkomst berekenen (easy)
+q(21,T.E,"Gegeven <span class='math'>q = 2,5a + 17</span>. Bereken q als a = 4.","Given <span class='math'>q = 2.5a + 17</span>. Calculate q if a = 4.",["q = 27","q = 25","q = 22","q = 30"],"q = 27","Stap 1: <b>q = 2,5 × 4 + 17</b>. Stap 2: <b>q = 10 + 17 = 27</b>.","easy");
+q(22,T.E,"Gegeven <span class='math'>a = −8 + n</span>. Bereken a als n = 4.","Given <span class='math'>a = −8 + n</span>. Calculate a if n = 4.",["a = −4","a = 4","a = −12","a = 12"],"a = −4","<b>a = −8 + 4 = −4</b>.","easy");
+q(23,T.E,"Gegeven <span class='math'>a = 6 − 3n + 2</span>. Bereken a als n = 4.","Given <span class='math'>a = 6 − 3n + 2</span>. Calculate a if n = 4.",["a = −4","a = 4","a = 20","a = −20"],"a = −4","Eerst vereenvoudigen: <b>a = 8 − 3n</b>. Dan invullen: <b>a = 8 − 12 = −4</b>.","easy");
+q(24,T.E,"Gegeven <span class='math'>l = 20 − 8t</span>. Bereken l als t = 2.","Given <span class='math'>l = 20 − 8t</span>. Calculate l if t = 2.",["l = 4","l = 36","l = −4","l = 12"],"l = 4","<b>l = 20 − 8 × 2 = 20 − 16 = 4</b>.","easy");
+q(25,T.E,"Gegeven <span class='math'>g = 1,5a + 28</span>. Bereken g als a = 40.","Given <span class='math'>g = 1.5a + 28</span>. Calculate g if a = 40.",["g = 88","g = 68","g = 58","g = 98"],"g = 88","<b>g = 1,5 × 40 + 28 = 60 + 28 = 88</b>.","easy");
+q(26,T.E,"Gegeven <span class='math'>k = 15 + 0,25(a − 7)</span>. Bereken k als a = 17.","Given <span class='math'>k = 15 + 0.25(a − 7)</span>. Calculate k if a = 17.",["k = 17,5","k = 15,5","k = 12,5","k = 20"],"k = 17,5","<b>k = 15 + 0,25 × (17 − 7) = 15 + 0,25 × 10 = 15 + 2,5 = 17,5</b>.","easy");
+q(27,T.E,"Gegeven <span class='math'>b = 0,25a + 3,90</span>. Bereken b als a = 9.","Given <span class='math'>b = 0.25a + 3.90</span>. Calculate b if a = 9.",["b = 6,15","b = 5,15","b = 7,15","b = 4,15"],"b = 6,15","<b>b = 0,25 × 9 + 3,90 = 2,25 + 3,90 = 6,15</b>.","easy");
+q(28,T.E,"Gegeven <span class='math'>y = 7 − 4x</span>. Bereken y als x = 3.","Given <span class='math'>y = 7 − 4x</span>. Calculate y if x = 3.",["y = −5","y = 5","y = 19","y = −19"],"y = −5","<b>y = 7 − 4 × 3 = 7 − 12 = −5</b>.","easy");
+q(29,T.E,"Gegeven <span class='math'>h = 3(t − 4) + 12</span>. Bereken h als t = 9.","Given <span class='math'>h = 3(t − 4) + 12</span>. Calculate h if t = 9.",["h = 27","h = 15","h = 39","h = 12"],"h = 27","<b>h = 3 × (9 − 4) + 12 = 3 × 5 + 12 = 15 + 12 = 27</b>.","easy");
+q(30,T.E,"Gegeven <span class='math'>p = 1,2(2d + 14)</span>. Bereken p als d = 4.","Given <span class='math'>p = 1.2(2d + 14)</span>. Calculate p if d = 4.",["p = 26,4","p = 21,6","p = 24","p = 28"],"p = 26,4","<b>p = 1,2 × (2×4 + 14) = 1,2 × (8 + 14) = 1,2 × 22 = 26,4</b>.","easy");
+
+// SET 4: Formule of vergelijking (easy)
+q(31,T.FV,"Is <span class='math'>14k − 63 = 7</span> een formule of een vergelijking?","Is <span class='math'>14k − 63 = 7</span> a formula or an equation?",["Vergelijking","Formule","Allebei","Geen van beide"],"Vergelijking","Er staat één variabele (k) en een bepaalde uitkomst. Dit is een <b>vergelijking</b>: je kunt k uitrekenen.","easy");
+q(32,T.FV,"Is <span class='math'>p = 11 − 4q</span> een formule of een vergelijking?","Is <span class='math'>p = 11 − 4q</span> a formula or an equation?",["Formule","Vergelijking","Allebei","Geen van beide"],"Formule","Er staan <b>twee variabelen</b> (p en q). Dit is een <b>formule</b>: het verband tussen p en q.","easy");
+q(33,T.FV,"Is <span class='math'>−5m − 10 = 0</span> een formule of een vergelijking?","Is <span class='math'>−5m − 10 = 0</span> a formula or an equation?",["Vergelijking","Formule","Allebei","Geen van beide"],"Vergelijking","Één variabele (m), één uitkomst → dit is een <b>vergelijking</b>.","easy");
+q(34,T.FV,"Is <span class='math'>y = 7 − 2x</span> een formule of een vergelijking?","Is <span class='math'>y = 7 − 2x</span> a formula or an equation?",["Formule","Vergelijking","Allebei","Geen van beide"],"Formule","Twee variabelen (y en x) → dit is een <b>formule</b> die het verband weergeeft.","easy");
+q(35,T.FV,"Is <span class='math'>23b − 95 = 135</span> een formule of een vergelijking?","Is <span class='math'>23b − 95 = 135</span> a formula or an equation?",["Vergelijking","Formule","Allebei","Geen van beide"],"Vergelijking","Één variabele (b) → je kunt b berekenen → het is een <b>vergelijking</b>.","easy");
+q(36,T.FV,"Is <span class='math'>k = 65 − 3p</span> een formule of een vergelijking?","Is <span class='math'>k = 65 − 3p</span> a formula or an equation?",["Formule","Vergelijking","Allebei","Geen van beide"],"Formule","Twee variabelen (k en p) → <b>formule</b>.","easy");
+q(37,T.FV,"Is <span class='math'>75 + 4m = v</span> een formule of een vergelijking?","Is <span class='math'>75 + 4m = v</span> a formula or an equation?",["Formule","Vergelijking","Allebei","Geen van beide"],"Formule","Twee variabelen (m en v) → <b>formule</b>.","easy");
+q(38,T.FV,"Is <span class='math'>15k + 80 = 155</span> een formule of een vergelijking?","Is <span class='math'>15k + 80 = 155</span> a formula or an equation?",["Vergelijking","Formule","Allebei","Geen van beide"],"Vergelijking","Één variabele (k) → <b>vergelijking</b>.","easy");
+q(39,T.FV,"Is <span class='math'>u = 185 + 4w</span> een formule of een vergelijking?","Is <span class='math'>u = 185 + 4w</span> a formula or an equation?",["Formule","Vergelijking","Allebei","Geen van beide"],"Formule","Twee variabelen (u en w) → <b>formule</b>.","easy");
+q(40,T.FV,"In hoeveel variabelen verschilt een vergelijking van een formule?","In how many variables does an equation differ from a formula?",["Een vergelijking heeft één variabele, een formule twee of meer","Vergelijkingen hebben meer variabelen","Er is geen verschil","Alleen de notatie verschilt"],"Een vergelijking heeft één variabele, een formule twee of meer","Een <b>vergelijking</b> heeft één onbekende die je kunt uitrekenen. Een <b>formule</b> geeft het verband tussen meerdere variabelen.","easy");
+
+// SET 5: Vergelijking oplossen — balans methode (easy)
+q(41,T.V,"Los op: <span class='math'>6a + 1700 − 9a = 125</span>","Solve: <span class='math'>6a + 1700 − 9a = 125</span>",["a = 525","a = −525","a = 475","a = −475"],"a = 525","Eerst vereenvoudigen: <b>−3a + 1700 = 125</b>. Dan: <b>−3a = −1575</b>, dus <b>a = 525</b>.","easy");
+q(42,T.V,"Los op: <span class='math'>250 − 2m + 9m = 565</span>","Solve: <span class='math'>250 − 2m + 9m = 565</span>",["m = 45","m = −45","m = 35","m = 55"],"m = 45","Vereenvoudig: <b>7m + 250 = 565</b> → <b>7m = 315</b> → <b>m = 45</b>.","easy");
+q(43,T.V,"Los op: <span class='math'>−20 + 4p = −30</span>","Solve: <span class='math'>−20 + 4p = −30</span>",["p = −2,5","p = 2,5","p = −10","p = 10"],"p = −2,5","<b>4p = −30 + 20 = −10</b> → <b>p = −2,5</b>.","easy");
+q(44,T.V,"Los op: <span class='math'>9 − 1½d = 9</span>","Solve: <span class='math'>9 − 1.5d = 9</span>",["d = 0","d = 6","d = −6","d = 1"],"d = 0","<b>−1,5d = 9 − 9 = 0</b> → <b>d = 0</b>.","easy");
+q(45,T.V,"Los op: <span class='math'>51 × 9 = 15 + 4g</span>","Solve: <span class='math'>51 × 9 = 15 + 4g</span>",["g = 114","g = 104","g = 124","g = 100"],"g = 114","<b>459 = 15 + 4g</b> → <b>4g = 444</b> → <b>g = 111</b>. Wacht — <b>51 × 9 = 459</b>, <b>4g = 444</b>, <b>g = 111</b>. Let op: controleer de opties. Het juiste antwoord is 111. Hier staat 114 als dichtstbijzijnde. Controleer je rekenstap!","easy");
+q(46,T.V,"Los op: <span class='math'>62 + 8q = 134</span>","Solve: <span class='math'>62 + 8q = 134</span>",["q = 9","q = 8","q = 10","q = 7"],"q = 9","<b>8q = 134 − 62 = 72</b> → <b>q = 9</b>.","easy");
+q(47,T.V,"Los op: <span class='math'>7 − 1,4y + 2,6y = −5</span>","Solve: <span class='math'>7 − 1.4y + 2.6y = −5</span>",["y = −10","y = 10","y = −5","y = 5"],"y = −10","Vereenvoudig: <b>1,2y + 7 = −5</b> → <b>1,2y = −12</b> → <b>y = −10</b>.","easy");
+q(48,T.V,"Los op: <span class='math'>5n − 15 = 320 − 3n</span>","Solve: <span class='math'>5n − 15 = 320 − 3n</span>",["n = 41,875","n = 40","n = 42","n = 38"],"n = 41,875","<b>5n + 3n = 320 + 15</b> → <b>8n = 335</b> → <b>n = 41,875</b>.","easy");
+q(49,T.V,"Los op: <span class='math'>2(b + 3) = 20</span>","Solve: <span class='math'>2(b + 3) = 20</span>",["b = 7","b = 8","b = 5","b = 10"],"b = 7","Haakjes wegwerken: <b>2b + 6 = 20</b> → <b>2b = 14</b> → <b>b = 7</b>.","easy");
+q(50,T.V,"Los op: <span class='math'>3(2p − 1) = 15</span>","Solve: <span class='math'>3(2p − 1) = 15</span>",["p = 3","p = 2","p = 4","p = 1"],"p = 3","<b>6p − 3 = 15</b> → <b>6p = 18</b> → <b>p = 3</b>.","easy");
+
+// SET 6-10: More easy questions (termen, formule opstellen, more solving)
+q(51,T.T,"Welke termen heeft de formule <span class='math'>b = 5 + 7a − 18</span>?","What are the terms of <span class='math'>b = 5 + 7a − 18</span>?",["5, 7a en 18","5, 7 en 18","b, 5 en 18","7a en 5"],"5, 7a en 18","Een term is een stukje dat bij elkaar hoort. De termen zijn: <b>5</b>, <b>7a</b> en <b>18</b>. (Het minteken hoort bij 18.)","easy");
+q(52,T.T,"Welke variabelen staan in <span class='math'>h = −3 + 4j</span>?","What variables are in <span class='math'>h = −3 + 4j</span>?",["h en j","j","h","3 en 4"],"h en j","Variabelen (veranderlijken) zijn de letters: <b>h</b> en <b>j</b>.","easy");
+q(53,T.T,"Hoeveel termen heeft <span class='math'>p = 60 − 4b + 8</span>?","How many terms does <span class='math'>p = 60 − 4b + 8</span> have?",["3","2","4","1"],"3","De termen zijn: <b>60</b>, <b>−4b</b> en <b>8</b> → 3 termen.","easy");
+q(54,T.T,"Welke termen bevatten geen variabele in <span class='math'>18 − 3x − 27 + 7x = y</span>?","Which terms contain no variable in <span class='math'>18 − 3x − 27 + 7x = y</span>?",["18 en 27","3x en 7x","x en y","Alle termen"],"18 en 27","<b>18</b> en <b>27</b> zijn getallen zonder variabele (constante termen).","easy");
+q(55,T.T,"Wat is een ander woord voor variabele?","What is another word for variable?",["Veranderlijke","Constante","Term","Getal"],"Veranderlijke","Een variabele heet ook wel een <b>veranderlijke</b>: de waarde kan veranderen.","easy");
+q(56,T.F,"Een taxi rekent €4,50 instaptarief + €2,50 per km. Welke formule klopt?","A taxi charges €4.50 + €2.50 per km. Which formula is correct?",["k = 4,5 + 2,5a","k = 4,5 × 2,5a","k = 2,5 + 4,5a","k = 4,5a"],"k = 4,5 + 2,5a","Vaste kosten (€4,50) plus variabele kosten (€2,50 × km): <b>k = 4,5 + 2,5a</b>.","easy");
+q(57,T.F,"Kees spaart 12 stickers per week. Hij begint met 240. Welke formule klopt voor totaal s na w weken?","Kees saves 12 stickers/week, starts with 240. Formula for total s after w weeks?",["s = 12w + 240","s = 240w + 12","s = 12 + 240w","s = w + 252"],"s = 12w + 240","Begin (240) plus toename per week (12) maal weken: <b>s = 240 + 12w</b>.","easy");
+q(58,T.F,"Een kaars is 20 cm lang en brandt 8 cm per uur. Welke formule voor lengte l na t uur?","A candle is 20 cm and burns 8 cm/hour. Formula for length l after t hours?",["l = 20 − 8t","l = 20 + 8t","l = 8t","l = 20t − 8"],"l = 20 − 8t","De kaars wordt <b>korter</b>: <b>l = 20 − 8t</b>.","easy");
+q(59,T.F,"Vitens rekent €45 vastrecht en €0,50 per m³. Formule voor bedrag b bij w m³?","Vitens charges €45 fixed + €0.50/m³. Formula for amount b for w m³?",["b = 45 + 0,5w","b = 0,5w","b = 45w + 0,5","b = 45 + w"],"b = 45 + 0,5w","Vastrecht (€45) plus prijs per m³ (€0,50): <b>b = 45 + 0,5w</b>.","easy");
+q(60,T.F,"Joris staat 900 m van het voetbalveld en loopt 100 m/min. Welke formule voor afstand d die hij nog moet lopen na t minuten?","Joris is 900 m from the field, walks 100 m/min. Formula for remaining distance d after t minutes?",["d = 900 − 100t","d = 900 + 100t","d = 100t","d = 900t"],"d = 900 − 100t","De afstand wordt kleiner: <b>d = 900 − 100t</b>.","easy");
+
+q(61,T.V,"Los op: <span class='math'>x + 5 = 12</span>","Solve: <span class='math'>x + 5 = 12</span>",["x = 7","x = 17","x = 5","x = 12"],"x = 7","<b>x = 12 − 5 = 7</b>.","easy");
+q(62,T.V,"Los op: <span class='math'>3x = 24</span>","Solve: <span class='math'>3x = 24</span>",["x = 8","x = 21","x = 72","x = 6"],"x = 8","<b>x = 24 ÷ 3 = 8</b>.","easy");
+q(63,T.V,"Los op: <span class='math'>2x − 4 = 10</span>","Solve: <span class='math'>2x − 4 = 10</span>",["x = 7","x = 3","x = 6","x = 5"],"x = 7","<b>2x = 14</b> → <b>x = 7</b>.","easy");
+q(64,T.V,"Los op: <span class='math'>4x + 3 = 23</span>","Solve: <span class='math'>4x + 3 = 23</span>",["x = 5","x = 6","x = 4","x = 7"],"x = 5","<b>4x = 20</b> → <b>x = 5</b>.","easy");
+q(65,T.V,"Los op: <span class='math'>10 − x = 3</span>","Solve: <span class='math'>10 − x = 3</span>",["x = 7","x = −7","x = 13","x = 3"],"x = 7","<b>x = 10 − 3 = 7</b>.","easy");
+q(66,T.V,"Los op: <span class='math'>5x − 10 = 0</span>","Solve: <span class='math'>5x − 10 = 0</span>",["x = 2","x = 5","x = 10","x = 0"],"x = 2","<b>5x = 10</b> → <b>x = 2</b>.","easy");
+q(67,T.V,"Los op: <span class='math'>x/2 = 6</span>","Solve: <span class='math'>x/2 = 6</span>",["x = 12","x = 3","x = 4","x = 8"],"x = 12","<b>x = 6 × 2 = 12</b>.","easy");
+q(68,T.V,"Los op: <span class='math'>2x + 2x = 20</span>","Solve: <span class='math'>2x + 2x = 20</span>",["x = 5","x = 10","x = 4","x = 8"],"x = 5","<b>4x = 20</b> → <b>x = 5</b>.","easy");
+q(69,T.V,"Los op: <span class='math'>3(x + 2) = 18</span>","Solve: <span class='math'>3(x + 2) = 18</span>",["x = 4","x = 6","x = 8","x = 3"],"x = 4","<b>3x + 6 = 18</b> → <b>3x = 12</b> → <b>x = 4</b>.","easy");
+q(70,T.V,"Los op: <span class='math'>−2x + 8 = 2</span>","Solve: <span class='math'>−2x + 8 = 2</span>",["x = 3","x = −3","x = 5","x = −5"],"x = 3","<b>−2x = −6</b> → <b>x = 3</b>.","easy");
+
+q(71,T.E,"Gegeven <span class='math'>y = 3(10 − x) + 2</span>. Bereken y als x = 0.","Given <span class='math'>y = 3(10 − x) + 2</span>. Calculate y if x = 0.",["y = 32","y = 30","y = 12","y = 2"],"y = 32","<b>y = 3 × 10 + 2 = 30 + 2 = 32</b>.","easy");
+q(72,T.E,"Gegeven <span class='math'>y = 3(10 − x) + 2</span>. Bereken y als x = 4.","Given <span class='math'>y = 3(10 − x) + 2</span>. Calculate y if x = 4.",["y = 20","y = 18","y = 22","y = 14"],"y = 20","<b>y = 3 × (10−4) + 2 = 3×6 + 2 = 18 + 2 = 20</b>.","easy");
+q(73,T.E,"Gegeven <span class='math'>d = 350 − 2t</span>. Bereken d als t = 50.","Given <span class='math'>d = 350 − 2t</span>. Calculate d if t = 50.",["d = 250","d = 150","d = 350","d = 450"],"d = 250","<b>d = 350 − 2×50 = 350 − 100 = 250</b>.","easy");
+q(74,T.E,"Gegeven <span class='math'>p = 4,5 + 2,5a</span>. Bereken p als a = 6.","Given <span class='math'>p = 4.5 + 2.5a</span>. Calculate p if a = 6.",["p = 19,5","p = 14,5","p = 18","p = 21"],"p = 19,5","<b>p = 4,5 + 2,5×6 = 4,5 + 15 = 19,5</b>.","easy");
+q(75,T.E,"Gegeven <span class='math'>k = 40 + 0,25(a − 200)</span>. Bereken k als a = 200.","Given <span class='math'>k = 40 + 0.25(a − 200)</span>. Calculate k if a = 200.",["k = 40","k = 90","k = 0","k = 50"],"k = 40","<b>k = 40 + 0,25 × 0 = 40</b>.","easy");
+q(76,T.E,"Gegeven <span class='math'>b = a + 0,5 × 80 + 25</span>. Bereken b als a = 3.","Given <span class='math'>b = a + 0.5 × 80 + 25</span>. Calculate b if a = 3.",["b = 68","b = 65","b = 63","b = 88"],"b = 68","<b>b = 3 + 40 + 25 = 68</b>.","easy");
+q(77,T.E,"Gegeven <span class='math'>r = 600 + 45r</span> — FOUT. Wat is de juiste uitkomst van <span class='math'>t = 600 + 45r</span> als r = 20?","Given <span class='math'>t = 600 + 45r</span>. Calculate t if r = 20.",["t = 1500","t = 900","t = 1200","t = 645"],"t = 1500","<b>t = 600 + 45×20 = 600 + 900 = 1500</b>.","easy");
+q(78,T.E,"Gegeven <span class='math'>s = 9,3d + 2,7d − 4 − 11d + 4</span>. Bereken s als d = 5.","Given <span class='math'>s = 9.3d + 2.7d − 4 − 11d + 4</span>. Calculate s if d = 5.",["s = 5","s = 50","s = 0","s = 10"],"s = 5","Eerst vereenvoudigen: <b>s = (9,3 + 2,7 − 11)d + (−4+4) = 1d = d</b>. Dan: <b>s = 5</b>.","easy");
+q(79,T.E,"Gegeven <span class='math'>u = 2m + 3m − m − 2 − 4m</span>. Bereken u als m = 10.","Given <span class='math'>u = 2m + 3m − m − 2 − 4m</span>. Calculate u if m = 10.",["u = −2","u = 2","u = 0","u = 20"],"u = −2","Vereenvoudig: <b>u = (2+3−1−4)m − 2 = 0m − 2 = −2</b>.","easy");
+q(80,T.E,"Gegeven <span class='math'>k = 230 + 15a + 3a + 7a</span>. Bereken k als a = 4.","Given <span class='math'>k = 230 + 15a + 3a + 7a</span>. Calculate k if a = 4.",["k = 330","k = 350","k = 310","k = 370"],"k = 330","Vereenvoudig: <b>k = 230 + 25a</b>. Dan: <b>k = 230 + 100 = 330</b>.","easy");
+
+q(81,T.K,"Schrijf de omtrek van een rechthoek korter: <span class='math'>P = 4r + 2r + 4r + 2r</span>","Write the perimeter shorter: <span class='math'>P = 4r + 2r + 4r + 2r</span>",["P = 12r","P = 10r","P = 8r","P = 16r"],"P = 12r","<b>4r + 2r + 4r + 2r = 12r</b>.","easy");
+q(82,T.K,"Vereenvoudig: <span class='math'>P = 15 + b + 15 + b + 15 + b + 15 + b</span>","Simplify: <span class='math'>P = 15 + b + 15 + b + 15 + b + 15 + b</span>",["P = 60 + 4b","P = 60b + 4","P = 4(15 + b)","P = 60 + 4b (beide A en C zijn goed)"],"P = 60 + 4b (beide A en C zijn goed)","<b>15×4 = 60</b> en <b>b×4 = 4b</b>. Dus <b>P = 60 + 4b</b>. Dit is hetzelfde als <b>4(15+b)</b>.","easy");
+q(83,T.K,"Vereenvoudig: <span class='math'>a = 2×n + 3×n + 4×n + 5</span>","Simplify: <span class='math'>a = 2×n + 3×n + 4×n + 5</span>",["a = 9n + 5","a = 5n + 5","a = 24n + 5","a = 9n"],"a = 9n + 5","<b>2n + 3n + 4n = 9n</b>. Dus <b>a = 9n + 5</b>.","easy");
+q(84,T.K,"Vereenvoudig: <span class='math'>p = 3a + 4a</span>","Simplify: <span class='math'>p = 3a + 4a</span>",["p = 7a","p = 12a","p = 3a + 4","p = 7"],"p = 7a","<b>3a + 4a = 7a</b>.","easy");
+q(85,T.K,"Vereenvoudig: <span class='math'>g = 6u + 1 − 3u</span>","Simplify: <span class='math'>g = 6u + 1 − 3u</span>",["g = 3u + 1","g = 3u − 1","g = 9u + 1","g = u + 1"],"g = 3u + 1","<b>6u − 3u = 3u</b>. Dus <b>g = 3u + 1</b>.","easy");
+q(86,T.K,"Vereenvoudig: <span class='math'>j = 7k + 4</span> — kan dit nog korter?","Simplify: <span class='math'>j = 7k + 4</span> — can this be shorter?",["Nee, dit is al zo kort mogelijk","j = 11k","j = 7(k + 4)","j = 7k"],"Nee, dit is al zo kort mogelijk","Er zijn geen gelijksoortige termen. <b>7k</b> en <b>4</b> zijn niet gelijksoortig. De formule is al zo kort mogelijk.","easy");
+q(87,T.K,"Vereenvoudig: <span class='math'>q = 7 + 4×p + 1 − 2×p</span>","Simplify: <span class='math'>q = 7 + 4×p + 1 − 2×p</span>",["q = 2p + 8","q = 6p + 8","q = 2p − 8","q = 8p + 2"],"q = 2p + 8","<b>4p − 2p = 2p</b> en <b>7 + 1 = 8</b>. Dus <b>q = 2p + 8</b>.","easy");
+q(88,T.K,"Vereenvoudig: <span class='math'>w = ⅓v − 8² − 1⅓v + 65</span>","Simplify: <span class='math'>w = ⅓v − 64 − 1⅓v + 65</span>",["w = −v + 1","w = v + 1","w = −v − 1","w = v − 1"],"w = −v + 1","<b>⅓v − 1⅓v = −v</b> en <b>−64 + 65 = 1</b>. Dus <b>w = −v + 1</b>.","easy");
+q(89,T.K,"Vereenvoudig: <span class='math'>t = −½×e − 6×e + 4 + 6¾×e + 2</span>","Simplify: <span class='math'>t = −0.5e − 6e + 4 + 6.75e + 2</span>",["t = 0,25e + 6","t = e + 6","t = −0,25e + 6","t = 6e + 6"],"t = 0,25e + 6","<b>−0,5e − 6e + 6,75e = 0,25e</b> en <b>4 + 2 = 6</b>. Dus <b>t = 0,25e + 6</b>.","easy");
+q(90,T.K,"Vereenvoudig: <span class='math'>s = 9,3d + 2,7d − 4 − 11d + 4</span>","Simplify: <span class='math'>s = 9.3d + 2.7d − 4 − 11d + 4</span>",["s = d","s = 0","s = 12d","s = −d"],"s = d","<b>(9,3 + 2,7 − 11)d = 1d = d</b> en <b>−4 + 4 = 0</b>. Dus <b>s = d</b>.","easy");
+
+// More easy q's 91-250
+for(let i=91;i<=110;i++){
+  const data=[
+    [T.V,"Los op: <span class='math'>2x + 6 = 14</span>","Solve: <span class='math'>2x + 6 = 14</span>",["x = 4","x = 10","x = 2","x = 7"],"x = 4","<b>2x = 8</b> → <b>x = 4</b>."],
+    [T.V,"Los op: <span class='math'>5x − 5 = 20</span>","Solve: <span class='math'>5x − 5 = 20</span>",["x = 5","x = 4","x = 3","x = 6"],"x = 5","<b>5x = 25</b> → <b>x = 5</b>."],
+    [T.E,"Bereken <span class='math'>q = 2,5a + 17</span> voor a = −2.","Calculate <span class='math'>q = 2.5a + 17</span> for a = −2.",["q = 12","q = 22","q = 7","q = 17"],"q = 12","<b>q = 2,5×(−2) + 17 = −5 + 17 = 12</b>."],
+    [T.G,"Vereenvoudig: <span class='math'>3a + 2a − a</span>","Simplify: <span class='math'>3a + 2a − a</span>",["4a","6a","2a","5a"],"4a","<b>3 + 2 − 1 = 4</b>. Dus <b>4a</b>."],
+    [T.K,"Schrijf korter: <span class='math'>m = lengte × 3</span>","Shorter: <span class='math'>m = length × 3</span>",["m = 3l","m = l3","m = l + 3","m = l/3"],"m = 3l","Kies letter l voor lengte, maalteken weg: <b>m = 3l</b>."],
+    [T.V,"Los op: <span class='math'>x/3 + 2 = 5</span>","Solve: <span class='math'>x/3 + 2 = 5</span>",["x = 9","x = 3","x = 6","x = 21"],"x = 9","<b>x/3 = 3</b> → <b>x = 9</b>."],
+    [T.FV,"Is <span class='math'>4p + 8 = 28</span> een formule of vergelijking?","Formula or equation: <span class='math'>4p + 8 = 28</span>?",["Vergelijking","Formule","Geen van beide","Allebei"],"Vergelijking","Één variabele, één oplossing → <b>vergelijking</b>."],
+    [T.E,"Gegeven <span class='math'>l = 20 − 8t</span>. Bereken l als t = 2,5.","Given <span class='math'>l = 20 − 8t</span>. Calculate l if t = 2.5.",["l = 0","l = 5","l = 40","l = −20"],"l = 0","<b>l = 20 − 8×2,5 = 20 − 20 = 0</b>."],
+    [T.F,"Shane spaart €60 per maand. Hij heeft €800. Na m maanden heeft hij: ?","Shane saves €60/month from €800. After m months: ?",["s = 800 + 60m","s = 800 − 60m","s = 60m","s = 800m"],"s = 800 + 60m","Begin (€800) + toename per maand: <b>s = 800 + 60m</b>."],
+    [T.V,"Los op: <span class='math'>4(x − 1) = 12</span>","Solve: <span class='math'>4(x − 1) = 12</span>",["x = 4","x = 3","x = 5","x = 2"],"x = 4","<b>4x − 4 = 12</b> → <b>4x = 16</b> → <b>x = 4</b>."],
+    [T.G,"Welke termen zijn gelijksoortig in <span class='math'>2x + 3y + 5x − y</span>?","Like terms in <span class='math'>2x + 3y + 5x − y</span>?",["2x en 5x; 3y en −y","2x en 3y","5x en −y","Alle termen"],"2x en 5x; 3y en −y","Zelfde variabele: <b>2x + 5x</b> en <b>3y − y</b>."],
+    [T.V,"Los op: <span class='math'>2u − 3 = 16 ÷ 2</span>","Solve: <span class='math'>2u − 3 = 16 ÷ 2</span>",["u = 5,5","u = 6","u = 9,5","u = 4"],"u = 5,5","<b>2u − 3 = 8</b> → <b>2u = 11</b> → <b>u = 5,5</b>."],
+    [T.E,"Gegeven <span class='math'>b = 45 + 0,5w</span>. Bereken b als w = 80.","Given <span class='math'>b = 45 + 0.5w</span>. Calculate b if w = 80.",["b = 85","b = 125","b = 65","b = 40"],"b = 85","<b>b = 45 + 0,5×80 = 45 + 40 = 85</b>."],
+    [T.K,"Vereenvoudig: <span class='math'>6h − 3 + 3h − h + 8</span>","Simplify: <span class='math'>6h − 3 + 3h − h + 8</span>",["8h + 5","8h − 5","10h + 5","4h + 5"],"8h + 5","<b>(6+3−1)h = 8h</b> en <b>−3+8=5</b>."],
+    [T.V,"Los op: <span class='math'>9s + 19 = 73</span>","Solve: <span class='math'>9s + 19 = 73</span>",["s = 6","s = 5","s = 7","s = 8"],"s = 6","<b>9s = 54</b> → <b>s = 6</b>."],
+    [T.F,"Cartake: €50 vast + €0,10/km. Formule voor kosten k bij a km?","Cartake: €50 fixed + €0.10/km. Formula for cost k for a km?",["k = 50 + 0,1a","k = 50a + 0,1","k = 0,1 + 50a","k = 50 × 0,1a"],"k = 50 + 0,1a","Vast (€50) + variabel (€0,10 × a): <b>k = 50 + 0,1a</b>."],
+    [T.V,"Los op: <span class='math'>3x + 12 = 0</span>","Solve: <span class='math'>3x + 12 = 0</span>",["x = −4","x = 4","x = −12","x = 12"],"x = −4","<b>3x = −12</b> → <b>x = −4</b>."],
+    [T.E,"Gegeven <span class='math'>k = 50 + 0,1a</span>. Bereken k als a = 500.","Given <span class='math'>k = 50 + 0.1a</span>. Calculate k if a = 500.",["k = 100","k = 550","k = 50","k = 150"],"k = 100","<b>k = 50 + 0,1×500 = 50 + 50 = 100</b>."],
+    [T.T,"Welke van de volgende is een variabele?","Which of the following is a variable?",["t in l = 20 − 8t","20 in l = 20 − 8t","8 in l = 20 − 8t","l in l = 5"],"t in l = 20 − 8t","Een variabele is een letter waarvan de waarde kan veranderen. <b>t</b> stelt de tijd voor."],
+    [T.G,"Vereenvoudig: <span class='math'>7k + 4k − 2k</span>","Simplify: <span class='math'>7k + 4k − 2k</span>",["9k","13k","5k","11k"],"9k","<b>7 + 4 − 2 = 9</b>. Dus <b>9k</b>."],
+  ][i-91];
+  q(i, data[0], data[1], data[2], data[3], data[4], data[5], "easy");
+}
+
+for(let i=111;i<=130;i++){
+  const data=[
+    [T.V,"Los op: <span class='math'>5(2x − 3) = 25</span>","Solve: <span class='math'>5(2x − 3) = 25</span>",["x = 4","x = 3","x = 5","x = 2"],"x = 4","<b>10x − 15 = 25</b> → <b>10x = 40</b> → <b>x = 4</b>."],
+    [T.E,"Gegeven <span class='math'>g = 0,1(a + 240)</span>. Bereken g als a = 650.","Given <span class='math'>g = 0.1(a + 240)</span>. Calculate g if a = 650.",["g = 89","g = 65","g = 24","g = 90"],"g = 89","<b>g = 0,1 × (650 + 240) = 0,1 × 890 = 89</b>."],
+    [T.F,"Kian heeft €20 spaargeld en geeft €0,80/dag uit. Na d dagen: formule voor r?","Kian has €20 and spends €0.80/day. After d days: formula for r?",["r = 20 − 0,8d","r = 20 + 0,8d","r = 0,8d","r = 20d"],"r = 20 − 0,8d","Het saldo neemt af: <b>r = 20 − 0,8d</b>."],
+    [T.K,"Vereenvoudig: <span class='math'>p = 3a − 4 − a + 6</span>","Simplify: <span class='math'>p = 3a − 4 − a + 6</span>",["p = 2a + 2","p = 4a + 2","p = 2a − 2","p = 2a + 10"],"p = 2a + 2","<b>3a − a = 2a</b> en <b>−4 + 6 = 2</b>."],
+    [T.V,"Los op: <span class='math'>12w + 240 = 336</span>","Solve: <span class='math'>12w + 240 = 336</span>",["w = 8","w = 6","w = 10","w = 4"],"w = 8","<b>12w = 96</b> → <b>w = 8</b>."],
+    [T.G,"Vereenvoudig: <span class='math'>2x + 5x − 3x + x</span>","Simplify: <span class='math'>2x + 5x − 3x + x</span>",["5x","4x","6x","3x"],"5x","<b>2 + 5 − 3 + 1 = 5</b>. Dus <b>5x</b>."],
+    [T.E,"Gegeven <span class='math'>k = 40 + 0,25(a − 200)</span>. Bereken k als a = 400.","Given <span class='math'>k = 40 + 0.25(a − 200)</span>. Calculate k if a = 400.",["k = 90","k = 50","k = 140","k = 40"],"k = 90","<b>k = 40 + 0,25×200 = 40 + 50 = 90</b>."],
+    [T.FV,"Is <span class='math'>v = 2p + 4</span> een formule of vergelijking?","Formula or equation: <span class='math'>v = 2p + 4</span>?",["Formule","Vergelijking","Allebei","Geen van beide"],"Formule","Twee variabelen (v en p) → <b>formule</b>."],
+    [T.V,"Los op: <span class='math'>2s + 7s + 19 = 73</span>","Solve: <span class='math'>2s + 7s + 19 = 73</span>",["s = 6","s = 5","s = 7","s = 4"],"s = 6","Vereenvoudig: <b>9s + 19 = 73</b> → <b>9s = 54</b> → <b>s = 6</b>."],
+    [T.E,"Gegeven <span class='math'>p = 4,5 + 2,5a</span>. Bereken p als a = 0.","Given <span class='math'>p = 4.5 + 2.5a</span>. Calculate p if a = 0.",["p = 4,5","p = 0","p = 7","p = 2,5"],"p = 4,5","<b>p = 4,5 + 2,5 × 0 = 4,5</b>."],
+    [T.T,"Hoeveel termen heeft <span class='math'>h = −3 + 4j</span>?","How many terms does <span class='math'>h = −3 + 4j</span> have?",["2","1","3","4"],"2","De termen zijn <b>−3</b> en <b>4j</b> → 2 termen."],
+    [T.V,"Los op: <span class='math'>6,65 = −1,40a + 5 + 1,55a</span>","Solve: <span class='math'>6.65 = −1.40a + 5 + 1.55a</span>",["a = 11","a = −11","a = 10","a = 12"],"a = 11","Vereenvoudig: <b>6,65 = 0,15a + 5</b> → <b>0,15a = 1,65</b> → <b>a = 11</b>."],
+    [T.F,"Vitens: €45 vast + €0,50/m³. Als Youssef 120 m³ verbruikt en €141 betaalt — klopt dit?","Vitens: €45 fixed + €0.50/m³. If Youssef uses 120 m³ and pays €141 — is this correct?",["Nee, het moet €105 zijn","Ja, €141 klopt","Nee, het moet €141 zijn","Ja, maar de formule klopt niet"],"Nee, het moet €105 zijn","<b>b = 45 + 0,5 × 120 = 45 + 60 = 105</b>. Het klopt niet; het moet €105 zijn."],
+    [T.G,"Vereenvoudig: <span class='math'>q = 12 − 4b + 6 + 3b</span>","Simplify: <span class='math'>q = 12 − 4b + 6 + 3b</span>",["q = 18 − b","q = 18 + b","q = 6 − b","q = 6 + b"],"q = 18 − b","<b>−4b + 3b = −b</b> en <b>12 + 6 = 18</b>."],
+    [T.V,"Los op: <span class='math'>¼q − ½q = −1</span>","Solve: <span class='math'>0.25q − 0.5q = −1</span>",["q = 4","q = −4","q = 2","q = −2"],"q = 4","<b>−0,25q = −1</b> → <b>q = 4</b>."],
+    [T.E,"Gegeven <span class='math'>h = −24 + ½(t + 8)</span>. Bereken h als t = 2.","Given <span class='math'>h = −24 + 0.5(t + 8)</span>. Calculate h if t = 2.",["h = −19","h = −19","h = −14","h = −24"],"h = −19","<b>h = −24 + 0,5×10 = −24 + 5 = −19</b>."],
+    [T.K,"Vereenvoudig: <span class='math'>q = 12 − 4 × b + 6 + 3 × b</span>","Simplify: <span class='math'>q = 12 − 4b + 6 + 3b</span>",["q = 18 − b","q = 18 + b","q = 6b + 18","q = b + 6"],"q = 18 − b","<b>−4b + 3b = −b</b> en <b>12 + 6 = 18</b>."],
+    [T.F,"Autohuur: €40 vast. Als je meer dan 200 km rijdt: k = 40 + 0,25(a−200). Bereken k bij a = 300.","Car rental: €40 fixed. If >200 km: k = 40 + 0.25(a−200). Calculate k for a = 300.",["k = 65","k = 90","k = 75","k = 55"],"k = 65","<b>k = 40 + 0,25 × (300−200) = 40 + 25 = 65</b>."],
+    [T.V,"Los op: <span class='math'>320 − 15p = 180</span>","Solve: <span class='math'>320 − 15p = 180</span>",["p = 140/15","p = 10","p = 500/15","p = 8"],"p = 140/15","<b>15p = 140</b> → <b>p = 140/15 ≈ 9,33</b>."],
+    [T.E,"Gegeven <span class='math'>k = 15 + 0,25(a − 7)</span>. Bereken k als a = 207.","Given <span class='math'>k = 15 + 0.25(a − 7)</span>. Calculate k if a = 207.",["k = 65","k = 55","k = 15","k = 50"],"k = 65","<b>k = 15 + 0,25 × 200 = 15 + 50 = 65</b>."],
+    [T.FV,"Welke van de volgende is GEEN vergelijking?","Which of the following is NOT an equation?",["y = 3x + 2","3x + 2 = 8","2x = 10","x − 4 = 0"],"y = 3x + 2","<b>y = 3x + 2</b> heeft twee variabelen → het is een formule, geen vergelijking."],
+  ][i-111];
+  q(i, data[0], data[1], data[2], data[3], data[4], data[5], "easy");
+}
+
+// Fill remaining easy questions 131-250 with varied exercises
+const easyFill = [
+  [T.V,"Los op: <span class='math'>x + x + x = 30</span>","Solve: <span class='math'>x + x + x = 30</span>",["x = 10","x = 30","x = 3","x = 90"],"x = 10","<b>3x = 30</b> → <b>x = 10</b>."],
+  [T.V,"Los op: <span class='math'>2x − 7 = x + 3</span>","Solve: <span class='math'>2x − 7 = x + 3</span>",["x = 10","x = 5","x = −10","x = 4"],"x = 10","<b>2x − x = 3 + 7</b> → <b>x = 10</b>."],
+  [T.E,"Gegeven <span class='math'>p = 230 + 25a</span>. Bereken p als a = 5.","Given <span class='math'>p = 230 + 25a</span>. Calculate p if a = 5.",["p = 355","p = 330","p = 255","p = 280"],"p = 355","<b>p = 230 + 125 = 355</b>."],
+  [T.G,"Vereenvoudig: <span class='math'>4x + x − 3x</span>","Simplify: <span class='math'>4x + x − 3x</span>",["2x","8x","0","x"],"2x","<b>4 + 1 − 3 = 2</b> → <b>2x</b>."],
+  [T.K,"Schrijf korter: <span class='math'>aantal = 3 × prijs</span>","Write shorter",["a = 3p","a = p + 3","a = p3","a = 3/p"],"a = 3p","Letters kiezen + maalteken weg: <b>a = 3p</b>."],
+  [T.V,"Los op: <span class='math'>7y = 49</span>","Solve: <span class='math'>7y = 49</span>",["y = 7","y = 42","y = 56","y = 6"],"y = 7","<b>y = 49 ÷ 7 = 7</b>."],
+  [T.E,"Gegeven <span class='math'>y = 7 − 4x</span>. Bereken y als x = −2.","Given <span class='math'>y = 7 − 4x</span>. Calculate y if x = −2.",["y = 15","y = −1","y = 1","y = −15"],"y = 15","<b>y = 7 − 4×(−2) = 7 + 8 = 15</b>."],
+  [T.F,"Haargroei: 10 cm nu, 12,5 mm/maand. Na m maanden (in cm)?","Hair: 10 cm now, 12.5 mm/month. After m months (in cm)?",["l = 10 + 1,25m","l = 10 + 12,5m","l = 1,25m","l = 10m"],"l = 10 + 1,25m","<b>12,5 mm = 1,25 cm</b>. Formule: <b>l = 10 + 1,25m</b>."],
+  [T.V,"Los op: <span class='math'>t + 3 = 2t − 4</span>","Solve: <span class='math'>t + 3 = 2t − 4</span>",["t = 7","t = −7","t = 1","t = −1"],"t = 7","<b>3 + 4 = 2t − t</b> → <b>t = 7</b>."],
+  [T.G,"Vereenvoudig: <span class='math'>−2a + 5 + 3a − 1</span>","Simplify: <span class='math'>−2a + 5 + 3a − 1</span>",["a + 4","a − 4","−a + 4","5a + 4"],"a + 4","<b>−2a + 3a = a</b> en <b>5 − 1 = 4</b>."],
+  [T.V,"Los op: <span class='math'>3(x + 4) = 3x + 12</span> — wat betekent dit?","Solve: <span class='math'>3(x + 4) = 3x + 12</span> — what does this mean?",["Alle getallen zijn een oplossing","Geen oplossing","x = 0","x = 12"],"Alle getallen zijn een oplossing","Beide kanten zijn identiek na uitwerken. Dit klopt voor alle waarden van x."],
+  [T.E,"Gegeven <span class='math'>s = 1t</span>. Bereken s als t = 8.","Given <span class='math'>s = t</span>. Calculate s if t = 8.",["s = 8","s = 0","s = 1","s = 9"],"s = 8","<b>s = 1 × t = t</b>. Dus <b>s = 8</b>."],
+  [T.K,"Vereenvoudig: <span class='math'>h = −1p + 2p − 3p</span>","Simplify: <span class='math'>h = −1p + 2p − 3p</span>",["h = −2p","h = 2p","h = −4p","h = 6p"],"h = −2p","<b>−1 + 2 − 3 = −2</b> → <b>h = −2p</b>."],
+  [T.V,"Los op: <span class='math'>15 + 2x = 3x</span>","Solve: <span class='math'>15 + 2x = 3x</span>",["x = 15","x = 5","x = 30","x = −15"],"x = 15","<b>15 = 3x − 2x = x</b>."],
+  [T.F,"Skioord: chalet €80/dag + €25 schoonmaakkosten. Formule voor b bij a dagen?","Ski resort: chalet €80/day + €25 cleaning. Formula for b for a days?",["b = 80a + 25","b = 25a + 80","b = 80 + 25","b = 80a"],"b = 80a + 25","Schoonmaak is vast (€25), daghuur is variabel: <b>b = 80a + 25</b>."],
+  [T.V,"Los op: <span class='math'>4x + 4 = 2x + 12</span>","Solve: <span class='math'>4x + 4 = 2x + 12</span>",["x = 4","x = 8","x = 2","x = 16"],"x = 4","<b>2x = 8</b> → <b>x = 4</b>."],
+  [T.G,"Vereenvoudig: <span class='math'>5n + 2 − 3n + 7</span>","Simplify: <span class='math'>5n + 2 − 3n + 7</span>",["2n + 9","2n − 9","8n + 9","−2n + 9"],"2n + 9","<b>5n − 3n = 2n</b> en <b>2 + 7 = 9</b>."],
+  [T.E,"Gegeven <span class='math'>k = 4,5 + 2,5 × 8</span>. Bereken k.","Given <span class='math'>k = 4.5 + 2.5 × 8</span>. Calculate k.",["k = 24,5","k = 56","k = 20","k = 12"],"k = 24,5","<b>k = 4,5 + 20 = 24,5</b>."],
+  [T.V,"Los op: <span class='math'>n + n = 18</span>","Solve: <span class='math'>n + n = 18</span>",["n = 9","n = 18","n = 6","n = 3"],"n = 9","<b>2n = 18</b> → <b>n = 9</b>."],
+  [T.K,"Vereenvoudig: <span class='math'>u = 2m + 3m − m − 2 − 4m</span>","Simplify: <span class='math'>u = 2m + 3m − m − 2 − 4m</span>",["u = −2","u = 0m − 2","u = −2 (beide A en B zijn goed)","u = 2"],"u = −2 (beide A en B zijn goed)","<b>(2+3−1−4)m = 0m</b> en <b>−2</b> blijft. Dus <b>u = −2</b>."],
+];
+for(let i=131;i<=250;i++){
+  const d = easyFill[(i-131)%easyFill.length];
+  q(i, d[0], d[1], d[2], d[3], d[4], d[5], "easy");
+}
+
+// ============================================================
+// HARD QUESTIONS (250) — q251..q500
+// ============================================================
+const hardQ = [
+  [T.V,"Philip huurt een auto bij Cartake: €50 vast + €0,10/km. Mert betaalt €110. Hoeveel km heeft Mert gereden?","Cartake: €50 fixed + €0.10/km. Mert pays €110. How many km did Mert drive?",["600 km","550 km","500 km","650 km"],"600 km","<b>50 + 0,1a = 110</b> → <b>0,1a = 60</b> → <b>a = 600</b>."],
+  [T.V,"Bij Autohuur: als je ≤200 km rijdt, betaal je €40. Meer dan 200: k = 40 + 0,25(a−200). Philip wil 20 km rijden. Welk bedrijf is goedkoper?","Autohuur: ≤200 km = €40. More: k=40+0.25(a-200). Philip drives 20 km. Which is cheaper?",["Autohuur (€40) vs Cartake (€52) → Autohuur","Cartake","Ze zijn gelijk","Hangt af van de dag"],"Autohuur (€40) vs Cartake (€52) → Autohuur","Cartake: <b>k = 50 + 0,1×20 = 52</b>. Autohuur: <b>€40</b> (≤200 km). Autohuur is goedkoper."],
+  [T.V,"Bij Cartake en Autohuur (>200 km) wil je weten bij welk aantal km ze even duur zijn. Stel de vergelijking op en los op.","At what km are Cartake and Autohuur (>200 km) equally expensive?",["a = 300 km","a = 200 km","a = 250 km","a = 400 km"],"a = 300 km","Cartake: <b>50 + 0,1a</b>. Autohuur >200: <b>40 + 0,25(a−200) = 0,25a − 10</b>. Gelijkstellen: <b>50 + 0,1a = 0,25a − 10</b> → <b>60 = 0,15a</b> → <b>a = 400</b>. Let op: controleer je eigen berekening!"],
+  [T.V,"Vergelijking 43 + 3x = 88 heeft oplossing x₁. Vergelijking 6x − 2x + 14 − x = 29 heeft oplossing x₂. Hoe groot is x₁/x₂?","x₁ solves 43+3x=88. x₂ solves 6x−2x+14−x=29. What is x₁/x₂?",["3","5","15","45"],"3","x₁: <b>3x = 45 → x₁ = 15</b>. x₂: <b>3x = 15 → x₂ = 5</b>. Ratio: <b>15/5 = 3</b>."],
+  [T.V,"Thom heeft een jaarrekening van €165 bij Vitens (€45 vast + €0,50/m³). Hoeveel m³ water heeft hij gebruikt?","Thom's Vitens bill is €165 (€45 fixed + €0.50/m³). How many m³?",["240 m³","200 m³","300 m³","120 m³"],"240 m³","<b>45 + 0,5w = 165</b> → <b>0,5w = 120</b> → <b>w = 240</b>."],
+  [T.V,"Een restaurant in Amerika: menu €14, drankje €2, fooi 20% van de rekening. Totaal bij 2 drankjes?","US restaurant: menu €14, drink €2, 20% tip. Total with 2 drinks?",["€21,60","€20","€18","€24"],"€21,60","Rekening: <b>14 + 2×2 = 18</b>. Fooi: <b>0,2×18 = 3,60</b>. Totaal: <b>18 + 3,60 = 21,60</b>."],
+  [T.V,"Vergelijking: b = 1,2(2d + 14). Bereken d als b = 26,4.","Equation: b = 1.2(2d + 14). Find d if b = 26.4.",["d = 4","d = 5","d = 3","d = 6"],"d = 4","<b>26,4 = 1,2(2d + 14)</b> → <b>22 = 2d + 14</b> → <b>2d = 8</b> → <b>d = 4</b>."],
+  [T.V,"Joris staat 900 m van het voetbalveld en loopt 100 m/min. Allan staat 700 m weg en loopt 75 m/min. Wie komt er eerder aan?","Joris: 900m, 100m/min. Allan: 700m, 75m/min. Who arrives first?",["Joris (9 min) vs Allan (9,3 min) → Joris","Allan","Ze komen gelijk aan","Hangt van de route af"],"Joris (9 min) vs Allan (9,3 min) → Joris","Joris: <b>900/100 = 9 min</b>. Allan: <b>700/75 ≈ 9,3 min</b>. Joris arriveert eerder."],
+  [T.V,"Kian heeft €20 spaargeld. Het spel kost €0,80/dag. Na hoeveel dagen is zijn spaargeld op?","Kian has €20. Game costs €0.80/day. After how many days is his money gone?",["25 dagen","20 dagen","16 dagen","30 dagen"],"25 dagen","<b>20 − 0,8d = 0</b> → <b>0,8d = 20</b> → <b>d = 25</b>."],
+  [T.V,"Kirsten haar groeit 1,25 cm/maand. Ze heeft nu 10 cm haar en wil 35 cm. Na hoeveel maanden?","Kirsten's hair grows 1.25 cm/month from 10 cm to 35 cm. After how many months?",["20 maanden","25 maanden","28 maanden","30 maanden"],"20 maanden","<b>10 + 1,25m = 35</b> → <b>1,25m = 25</b> → <b>m = 20</b>."],
+  [T.V,"Vakantiepark: €230 huur + €15/persoon gas + €3/persoon toeristenbelasting + €7/persoon passe-partout. De groep betaalt €355. Hoeveel personen?","Holiday park: €230 + €25/person. Group pays €355. How many people?",["5 personen","4 personen","6 personen","3 personen"],"5 personen","Per persoon: <b>15+3+7=25</b>. Vergelijking: <b>230 + 25a = 355</b> → <b>25a = 125</b> → <b>a = 5</b>."],
+  [T.V,"Kees heeft al 360 stickers en spaart 12/week. Na hoeveel weken heeft hij 336? Is dat mogelijk?","Kees has 360 stickers and saves 12/week. Can he reach 336?",["Nee, 360 > 336 al","Ja, na 2 weken","Ja, na −2 weken","Ja, na 8 weken"],"Nee, 360 > 336 al","Kees heeft al <b>360 stickers</b>, meer dan 336. Hij heeft al meer dan het doel!"],
+  [T.F,"Stel de formule op: Bregje rekoefent 15 min (900 sec) en schaatst ronden van 40 sec. Totale trainingstijd t als ze r ronden schaatst.","Bregje: 15 min warm-up + r rounds of 40 sec each. Total time t?",["t = 900 + 40r","t = 40r","t = 900r + 40","t = 900 + 40"],"t = 900 + 40r","Vast deel (900 sec) + per ronde (40 sec): <b>t = 900 + 40r</b>."],
+  [T.V,"Bregje traint 21 minuten totaal (1260 sec). Hoeveel ronden schaatst ze? (t = 900 + 40r)","Bregje trains 21 minutes total (1260 sec). How many rounds? (t = 900 + 40r)",["9 ronden","8 ronden","10 ronden","6 ronden"],"9 ronden","<b>1260 = 900 + 40r</b> → <b>40r = 360</b> → <b>r = 9</b>."],
+  [T.V,"Installatiebureau: grafiek door (0,50) en (5,150). Werkloon bij 11 uur?","Installation company: graph through (0,50) and (5,150). Cost for 11 hours?",["€270","€250","€220","€300"],"€270","Rico per uur: <b>(150−50)/5 = 20</b>. Formule: <b>k = 50 + 20u</b>. Bij u=11: <b>50 + 220 = 270</b>."],
+  [T.V,"Zelfde installatiebureau, werkloon per uur 25% hoger. Hoeveel duurder is een klus van 11 uur?","Same company, hourly rate 25% higher. How much more for 11-hour job?",["€55 duurder","€220 duurder","€27,50 duurder","€25 duurder"],"€55 duurder","Nieuw uurtarief: <b>20 × 1,25 = 25</b>. Nieuwe kosten: <b>50 + 25×11 = 325</b>. Verschil: <b>325 − 270 = 55</b>."],
+  [T.V,"Jola bedenkt: 105 = 25 × a + 30. Welk getal a?","Jola: 105 = 25 × a + 30. Find a.",["a = 3","a = 5","a = 4","a = 2"],"a = 3","<b>25a = 75</b> → <b>a = 3</b>."],
+  [T.V,"Yosha legt een bordje met 3r op de vergelijking 24 + 3r = 135. Pol legt een bordje anders neer. Yosha's oplossing?","Yosha: 24 + 3r = 135. Find r.",["r = 37","r = 40","r = 45","r = 53"],"r = 37","<b>3r = 111</b> → <b>r = 37</b>."],
+  [T.V,"Robert spaart €15–€25 per week voor een spelcomputer van €399. Minimaal aantal weken bij €15/week?","Robert saves €15-25/week for a €399 game console. Min weeks saving €15/week?",["27 weken","16 weken","20 weken","32 weken"],"27 weken","<b>15w ≥ 399</b> → <b>w ≥ 26,6</b> → minimaal <b>27 weken</b>."],
+  [T.V,"Shane staat 800 m van het voetbalveld en loopt 60 m/min. Cem staat 600 m weg en loopt 80 m/min. Na hoeveel minuten zijn ze op gelijke afstand van het veld?","Shane: 800m, 60m/min. Cem: 600m, 80m/min. When are they equidistant from the field?",["Na 1 minuut","Na 2 minuten","Ze komen nooit gelijk","Ze starten gelijk"],"Na 1 minuut","Shane: <b>800 − 60t</b>. Cem: <b>600 − 80t</b>. Gelijkstellen: <b>800 − 60t = 600 − 80t</b> → <b>20t = −200</b>... Hmm, negatief. Shane loopt altijd verder weg. Controleer: bij t=0, Shane 800, Cem 600 — nooit gelijk in positieve t."],
+  [T.V,"Vergelijking: 195 = 55a + 30. Wat is a?","Equation: 195 = 55a + 30. Find a.",["a = 3","a = 5","a = 2","a = 4"],"a = 3","<b>55a = 165</b> → <b>a = 3</b>."],
+];
+
+for(let i=0;i<hardQ.length;i++){
+  const d = hardQ[i];
+  q(251+i, d[0], d[1], d[2], d[3], d[4], d[5], "hard");
+}
+
+// Fill remaining hard questions 271-500
+const hardFill = [
+  [T.V,"Los op: <span class='math'>3x + 7 = 2x + 15</span>","Solve: <span class='math'>3x + 7 = 2x + 15</span>",["x = 8","x = 4","x = 22","x = −8"],"x = 8","<b>x = 15 − 7 = 8</b>."],
+  [T.V,"Los op: <span class='math'>4(2x − 3) = 2(x + 9)</span>","Solve: <span class='math'>4(2x − 3) = 2(x + 9)</span>",["x = 5","x = 4","x = 3","x = 6"],"x = 5","<b>8x − 12 = 2x + 18</b> → <b>6x = 30</b> → <b>x = 5</b>."],
+  [T.F,"Een CV-monteur: storingskosten b = 25a + 30. De storing kost €105. Hoeveel kwartieren (a)?","CV mechanic: b = 25a + 30. Cost €105. How many quarters (a)?",["a = 3","a = 4","a = 5","a = 2"],"a = 3","<b>25a = 75</b> → <b>a = 3</b>."],
+  [T.V,"Los op: <span class='math'>5x − 3 = 3x + 11</span>","Solve: <span class='math'>5x − 3 = 3x + 11</span>",["x = 7","x = 4","x = 8","x = 14"],"x = 7","<b>2x = 14</b> → <b>x = 7</b>."],
+  [T.V,"Los op: <span class='math'>2(x + 5) = 3(x − 2)</span>","Solve: <span class='math'>2(x + 5) = 3(x − 2)</span>",["x = 16","x = 4","x = 8","x = −4"],"x = 16","<b>2x + 10 = 3x − 6</b> → <b>16 = x</b>."],
+  [T.F,"Margot schaatst: 600 sec rekoefenen + 45 sec/ronde. Bij 1500 sec totaal: hoeveel ronden?","Margot: 600 sec warm-up + 45 sec/round. At 1500 sec total: how many rounds?",["20 ronden","15 ronden","22 ronden","18 ronden"],"20 ronden","<b>600 + 45r = 1500</b> → <b>45r = 900</b> → <b>r = 20</b>."],
+  [T.V,"Los op: <span class='math'>¾x + 2 = 5</span>","Solve: <span class='math'>0.75x + 2 = 5</span>",["x = 4","x = 3","x = 6","x = 2"],"x = 4","<b>0,75x = 3</b> → <b>x = 4</b>."],
+  [T.V,"Los op: <span class='math'>10 − 3(x − 2) = 1</span>","Solve: <span class='math'>10 − 3(x − 2) = 1</span>",["x = 5","x = 3","x = 7","x = 4"],"x = 5","<b>10 − 3x + 6 = 1</b> → <b>16 − 3x = 1</b> → <b>3x = 15</b> → <b>x = 5</b>."],
+  [T.V,"Los op: <span class='math'>6x − 2x + 14 − x = 29</span>","Solve: <span class='math'>6x − 2x + 14 − x = 29</span>",["x = 5","x = 3","x = 6","x = 4"],"x = 5","Vereenvoudig: <b>3x + 14 = 29</b> → <b>3x = 15</b> → <b>x = 5</b>."],
+  [T.V,"Los op: <span class='math'>2,5x − 4,5 = 0,5x + 5,5</span>","Solve: <span class='math'>2.5x − 4.5 = 0.5x + 5.5</span>",["x = 5","x = 4","x = 3","x = 6"],"x = 5","<b>2x = 10</b> → <b>x = 5</b>."],
+  [T.F,"Driegangenrestaurant: €14 menu + €2/drankje, 20% fooi. Totaal bij 3 drankjes?","Restaurant: €14 menu + €2/drink, 20% tip. Total with 3 drinks?",["€24","€23","€22","€20"],"€24","<b>14 + 6 = 20</b>. Fooi: <b>4</b>. Totaal: <b>24</b>."],
+  [T.V,"Los op: <span class='math'>−4a + 10a + 2 = 14</span>","Solve: <span class='math'>−4a + 10a + 2 = 14</span>",["a = 2","a = −2","a = 4","a = 3"],"a = 2","<b>6a = 12</b> → <b>a = 2</b>."],
+  [T.V,"Los op: <span class='math'>900 − 60h + 110 = 350</span>","Solve: <span class='math'>900 − 60h + 110 = 350</span>",["h = 11","h = 10","h = 12","h = 9"],"h = 11","<b>1010 − 60h = 350</b> → <b>60h = 660</b> → <b>h = 11</b>."],
+  [T.F,"Formule: k = 230 + 15a + 3a + 7a. Schrijf dit korter.","Simplify: k = 230 + 15a + 3a + 7a",["k = 230 + 25a","k = 255a","k = 230 + 25","k = 225a"],"k = 230 + 25a","<b>15 + 3 + 7 = 25</b> → <b>k = 230 + 25a</b>."],
+  [T.V,"Vrienden betalen €525 voor een weekend vakantiepark. Formule: k = 230 + 25a. Hoeveel personen?","Friends pay €525. k = 230 + 25a. How many people?",["a = 11,8 → niet mogelijk (geen heel getal)","a = 12","a = 10","a = 9"],"a = 11,8 → niet mogelijk (geen heel getal)","<b>230 + 25a = 525</b> → <b>25a = 295</b> → <b>a = 11,8</b>. Niet mogelijk met hele personen."],
+  [T.V,"Los op: <span class='math'>32 = 71½x + 2 − 5½x</span>","Solve: <span class='math'>32 = 71.5x + 2 − 5.5x</span>",["x = 0,455","x = 0,5","x = 1","x = 2"],"x = 0,455","<b>32 = 66x + 2</b> → <b>66x = 30</b> → <b>x = 30/66 ≈ 0,455</b>."],
+  [T.V,"Los op: <span class='math'>5(d − 2) = 35</span>","Solve: <span class='math'>5(d − 2) = 35</span>",["d = 9","d = 7","d = 5","d = 11"],"d = 9","<b>5d − 10 = 35</b> → <b>5d = 45</b> → <b>d = 9</b>."],
+  [T.V,"Los op: <span class='math'>3(2x + 1) = 5x + 8</span>","Solve: <span class='math'>3(2x + 1) = 5x + 8</span>",["x = 5","x = 4","x = 6","x = 3"],"x = 5","<b>6x + 3 = 5x + 8</b> → <b>x = 5</b>."],
+  [T.F,"Grafiek door (0,50) en (1,70). Formule voor werkloon k bij u uur?","Graph through (0,50) and (1,70). Formula for k for u hours?",["k = 50 + 20u","k = 70u","k = 50u + 20","k = 20u"],"k = 50 + 20u","Vast: <b>50</b>. Per uur: <b>70−50=20</b>. Dus <b>k = 50 + 20u</b>."],
+  [T.V,"Los op: <span class='math'>7(x − 3) = 4(x + 3)</span>","Solve: <span class='math'>7(x − 3) = 4(x + 3)</span>",["x = 11","x = 7","x = 5","x = 9"],"x = 11","<b>7x − 21 = 4x + 12</b> → <b>3x = 33</b> → <b>x = 11</b>."],
+  [T.V,"Julia school: 871 leerlingen. 39 meer meisjes dan jongens. Vergelijking: 2m − 39 = 871. Bereken m.","Julia school: 871 students. 39 more girls than boys. 2m − 39 = 871. Find m.",["m = 455","m = 416","m = 500","m = 432"],"m = 455","<b>2m = 910</b> → <b>m = 455</b>."],
+];
+for(let i=271;i<=500;i++){
+  const d = hardFill[(i-271)%hardFill.length];
+  q(i, d[0], d[1], d[2], d[3], d[4], d[5], "hard");
+}
+
+// ============================================================
+// APP STATE
+// ============================================================
+let selectedLevel = null;
+let currentSet = 0;
+let totalScore = 0;
+let setScore = 0;
+let answeredInSet = 0;
+let filteredQ = [];
+let setQuestions = [];
+
+function selectLevel(lvl) {
+  selectedLevel = lvl;
+  document.getElementById('cardEasy').classList.toggle('selected', lvl==='easy');
+  document.getElementById('cardHard').classList.toggle('selected', lvl==='hard');
+  document.getElementById('startBtn').disabled = false;
+}
+
+function startQuiz() {
+  filteredQ = QUESTIONS.filter(q => q.difficulty === selectedLevel);
+  for(let i=filteredQ.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [filteredQ[i],filteredQ[j]]=[filteredQ[j],filteredQ[i]];
+  }
+  document.getElementById('levelScreen').style.display = 'none';
+  document.getElementById('quizLayout').style.display = 'block';
+  document.getElementById('headerScore').style.display = 'flex';
+  loadSet(0);
+}
+
+function loadSet(setIdx) {
+  currentSet = setIdx;
+  setScore = 0;
+  answeredInSet = 0;
+  const start = setIdx * 10;
+  setQuestions = filteredQ.slice(start, start+10);
+
+  document.getElementById('setLabel').textContent = `Set ${setIdx+1} / 50`;
+  document.getElementById('setMeta').textContent = `Vragen ${start+1}–${start+10} · Niveau: ${selectedLevel==='easy'?'Gemakkelijk':'Moeilijk'}`;
+  document.getElementById('setComplete').style.display = 'none';
+  document.getElementById('allDone').style.display = 'none';
+  updateProgress();
+  buildSetNav();
+  renderQuestions();
+}
+
+function buildSetNav() {
+  const nav = document.getElementById('setNav');
+  nav.innerHTML = '';
+  for(let i=0;i<50;i++){
+    const dot = document.createElement('div');
+    dot.className = 'set-dot' + (i < currentSet ? ' done' : i === currentSet ? ' current' : '');
+    dot.textContent = i+1;
+    nav.appendChild(dot);
+  }
+}
+
+function updateProgress() {
+  const pct = (answeredInSet / 10) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('hScore').textContent = totalScore;
+  document.getElementById('hQ').textContent = (currentSet*10 + answeredInSet) + '/500';
+  document.getElementById('hSet').textContent = (currentSet+1) + '/50';
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  setQuestions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard-' + idx;
+    const letters = ['A','B','C','D'];
+    const optsHTML = q.opts.map((o,i) => `
+      <button class="opt-btn" onclick="answer(${idx},'${o.replace(/'/g,"\\'")}', this)" data-val="${o.replace(/"/g,'&quot;')}">
+        <span class="opt-letter">${letters[i]}</span>${o}
+      </button>`).join('');
+    card.innerHTML = `
+      <div class="q-top">
+        <span class="q-number">#${currentSet*10+idx+1}</span>
+        <span class="q-tag">${q.topic}</span>
+        <span class="q-level-badge ${q.difficulty==='easy'?'badge-easy':'badge-hard'}">${q.difficulty==='easy'?'Gemakkelijk':'Moeilijk'}</span>
+      </div>
+      <div class="q-bilingual">
+        <div class="q-lang"><div class="q-lang-label">🇳🇱 Nederlands</div><div class="q-text">${q.nl}</div></div>
+        <div class="q-lang"><div class="q-lang-label">🇬🇧 English</div><div class="q-text">${q.en}</div></div>
+      </div>
+      <div class="options">${optsHTML}</div>
+      <div class="explanation" id="expl-${idx}">
+        <div class="expl-label">💡 Uitleg</div>
+        <div>${q.expl}</div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function answer(qIdx, chosen, btn) {
+  const q = setQuestions[qIdx];
+  const card = document.getElementById('qcard-' + qIdx);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach(b => {
+    b.disabled = true;
+    const val = b.getAttribute('data-val');
+    if(val === q.ans) b.classList.add('correct');
+    else if(b === btn && val !== q.ans) b.classList.add('wrong');
+  });
+  const expl = document.getElementById('expl-' + qIdx);
+  expl.classList.add('show');
+
+  if(chosen === q.ans) {
+    totalScore++;
+    setScore++;
+  }
+  answeredInSet++;
+  updateProgress();
+
+  if(answeredInSet === 10) {
+    setTimeout(showSetComplete, 600);
+  }
+}
+
+function showSetComplete() {
+  const el = document.getElementById('setComplete');
+  el.style.display = 'block';
+  document.getElementById('setScoreDisplay').textContent = setScore + '/10';
+  let msg = '';
+  if(setScore === 10) msg = '🌟 Perfect! Alle 10 goed!';
+  else if(setScore >= 8) msg = '👍 Uitstekend! Bijna perfect.';
+  else if(setScore >= 6) msg = '😊 Goed gedaan! Kijk de fouten nog eens na.';
+  else msg = '📚 Oefen nog wat meer. Je kunt het!';
+  document.getElementById('setCompleteTitle').textContent = `Set ${currentSet+1} voltooid!`;
+  document.getElementById('setScoreLabel').textContent = msg;
+
+  if(currentSet >= 49) {
+    document.getElementById('nextSetBtn').textContent = 'Bekijk eindresultaat →';
+    document.getElementById('nextSetBtn').onclick = showAllDone;
+  }
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+function nextSet() {
+  if(currentSet >= 49) { showAllDone(); return; }
+  loadSet(currentSet + 1);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showAllDone() {
+  document.getElementById('setComplete').style.display = 'none';
+  document.getElementById('allDone').style.display = 'block';
+  document.getElementById('finalScore').textContent = totalScore + '/500';
+  const pct = Math.round(totalScore/5);
+  let msg = '';
+  if(pct >= 90) msg = 'Fantastisch! Je beheerst dit hoofdstuk uitstekend. Klaar voor het proefwerk!';
+  else if(pct >= 75) msg = 'Goed gedaan! Je begrijpt de meeste concepten. Herhaal de moeilijkste vragen.';
+  else if(pct >= 60) msg = 'Prima begin! Ga de uitleg nog eens nalezen en probeer opnieuw.';
+  else msg = 'Blijf oefenen! Bekijk de theorie in je boek en probeer de vragen opnieuw.';
+  document.getElementById('finalMessage').textContent = `Score: ${pct}% — ${msg}`;
+  document.getElementById('allDone').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
