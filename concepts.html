@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiskunde H9 — Formules & Vergelijkingen | VWO Gymnasium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1C1A16;--ink2:#4A4640;--ink3:#8A857E;
+  --paper:#F9F5EE;--paper2:#F2ECE1;--paper3:#E8DFD0;--paper4:#DDD3C0;
+  --rule:#D8CEBC;
+  --g:#2D5A3D;--g2:#4A8C61;--gl:#EAF2EC;--gm:rgba(45,90,61,0.15);
+  --b:#1A4A6B;--bl:#E8F1F8;
+  --a:#C4720A;--al:#FEF3E2;
+  --r:#B83232;--rl:#FAEAEA;
+  --p:#5A3A7A;--pl:#F0EAF8;
+  --t:#1A6B6B;--tl:#E0F4F4;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'Source Serif 4',Georgia,serif;
+  --fm:'JetBrains Mono','Courier New',monospace;
+  --rad:10px;--rad-lg:16px;--rad-xl:24px;
+  --sh:0 4px 20px rgba(28,26,22,.10);--sh-lg:0 8px 40px rgba(28,26,22,.16);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--paper);color:var(--ink);min-height:100vh;line-height:1.7;
+  background-image:radial-gradient(ellipse at 10% 0%,rgba(45,90,61,.05) 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(26,74,107,.05) 0%,transparent 55%)}
+
+/* ── HERO ─────────────────────────────── */
+.hero{background:var(--ink);color:var(--paper);padding:3rem 2rem 0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.025) 39px,rgba(255,255,255,.025) 40px),
+             repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.015) 39px,rgba(255,255,255,.015) 40px)}
+.hero::after{content:'H9';font-family:var(--fd);font-size:22rem;font-weight:700;color:rgba(255,255,255,.03);
+  position:absolute;right:-2rem;top:-3rem;line-height:1;pointer-events:none;letter-spacing:-0.05em}
+.hero-inner{max-width:1140px;margin:0 auto;position:relative;z-index:1}
+.hero-eye{font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(249,245,238,.45);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hero-eye::before{content:'';display:inline-block;width:28px;height:1px;background:rgba(249,245,238,.3)}
+.hero-title{font-family:var(--fd);font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:700;
+  line-height:1.08;letter-spacing:-.025em;margin-bottom:1rem}
+.hero-title em{font-style:italic;color:rgba(249,245,238,.45)}
+.hero-desc{font-size:1.05rem;color:rgba(249,245,238,.6);font-weight:300;max-width:580px;
+  margin-bottom:2rem;line-height:1.65}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2.5rem}
+.hero-tag{font-family:var(--fm);font-size:10.5px;padding:5px 12px;border-radius:99px;
+  border:1px solid rgba(255,255,255,.14);color:rgba(249,245,238,.6);letter-spacing:.04em}
+
+/* ── TAB NAV ──────────────────────────── */
+.tab-nav{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding-top:1.25rem;position:relative;z-index:2}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;font-family:var(--fb);font-size:13px;font-weight:400;
+  padding:13px 20px;border:none;border-radius:9px 9px 0 0;cursor:pointer;
+  background:rgba(255,255,255,.055);color:rgba(249,245,238,.48);
+  transition:all .22s;white-space:nowrap;display:flex;align-items:center;gap:7px;
+  border-bottom:3px solid transparent}
+.tab-btn:hover{background:rgba(255,255,255,.09);color:rgba(249,245,238,.8)}
+.tab-btn.active{font-weight:600;color:var(--paper)}
+.tab-btn[data-t="0"].active{color:#7DEBA0;background:rgba(125,235,160,.09);border-bottom-color:#7DEBA0}
+.tab-btn[data-t="1"].active{color:#7DB8EB;background:rgba(125,184,235,.09);border-bottom-color:#7DB8EB}
+.tab-btn[data-t="2"].active{color:#EBD07D;background:rgba(235,208,125,.09);border-bottom-color:#EBD07D}
+.tab-btn[data-t="3"].active{color:#EB9B7D;background:rgba(235,155,125,.09);border-bottom-color:#EB9B7D}
+.tab-btn[data-t="4"].active{color:#7DEBEB;background:rgba(125,235,235,.09);border-bottom-color:#7DEBEB}
+.tab-btn[data-t="5"].active{color:#CF7DEB;background:rgba(207,125,235,.09);border-bottom-color:#CF7DEB}
+.tab-icon{font-size:15px}
+
+/* ── MAIN ────────────────────────────── */
+.main{max-width:1140px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION HEADER ──────────────────── */
+.sec-hdr{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2.5rem;
+  padding-bottom:1.5rem;border-bottom:2px solid var(--rule)}
+.sec-icon{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;
+  justify-content:center;font-size:28px;flex-shrink:0}
+.sec-title{font-family:var(--fd);font-size:2.1rem;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.sec-sub{font-size:15px;color:var(--ink2);margin-top:5px;line-height:1.55}
+
+/* ── THEORY GRID ─────────────────────── */
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.25rem;margin-bottom:2rem}
+.t-box{background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  padding:1.5rem;position:relative;overflow:hidden;transition:box-shadow .2s}
+.t-box:hover{box-shadow:var(--sh)}
+.t-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:4px 4px 0 0}
+.t-box.g::before{background:var(--g)}.t-box.b::before{background:var(--b)}
+.t-box.a::before{background:var(--a)}.t-box.r::before{background:var(--r)}
+.t-box.p::before{background:var(--p)}.t-box.t::before{background:var(--t)}
+.t-label{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px;font-weight:500}
+.g .t-label{color:var(--g)}.b .t-label{color:var(--b)}.a .t-label{color:var(--a)}
+.r .t-label{color:var(--r)}.p .t-label{color:var(--p)}.t .t-label{color:var(--t)}
+.t-title{font-family:var(--fd);font-size:1.2rem;font-weight:600;margin-bottom:.65rem;line-height:1.3}
+.t-body{font-size:14px;color:var(--ink2);line-height:1.7}
+.t-body strong{color:var(--ink);font-weight:600}
+.t-body code,.t-body .mc{font-family:var(--fm);font-size:12.5px;background:rgba(28,26,22,.06);
+  border:1px solid var(--rule);border-radius:5px;padding:1px 6px}
+
+/* ── EXAMPLE CARDS ──────────────────── */
+.ex-card{background:var(--paper);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  overflow:hidden;margin-bottom:1.5rem;box-shadow:var(--sh)}
+.ex-hdr{padding:1rem 1.5rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);
+  background:var(--paper2)}
+.ex-badge{font-family:var(--fm);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;font-weight:500;flex-shrink:0}
+.badge-v{background:var(--gl);color:var(--g)}.badge-o{background:var(--bl);color:var(--b)}
+.badge-t{background:var(--al);color:var(--a)}.badge-w{background:var(--rl);color:var(--r)}
+.badge-d{background:var(--pl);color:var(--p)}
+.ex-q{font-family:var(--fd);font-size:1rem;font-weight:600;line-height:1.4}
+.ex-body{padding:1.5rem}
+.steps{list-style:none;display:flex;flex-direction:column;gap:11px}
+.step{display:flex;gap:13px;align-items:flex-start;font-size:14px}
+.sn{background:var(--ink);color:var(--paper);font-family:var(--fm);font-size:11px;
+  width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;font-weight:500}
+.sn.ok{background:var(--g)}.sn.warn{background:var(--a)}
+.st{color:var(--ink2);line-height:1.6}
+.st strong{color:var(--ink)}
+.mc{font-family:var(--fm);font-size:13px;background:var(--paper3);border:1px solid var(--rule);
+  border-radius:5px;padding:1px 7px;white-space:nowrap}
+.ans{margin-top:13px;padding:11px 16px;background:var(--gl);border:1.5px solid var(--g);
+  border-radius:var(--rad);font-family:var(--fm);font-size:14px;color:var(--g);
+  display:flex;align-items:center;gap:9px}
+.ans::before{content:'✓';font-size:15px}
+
+/* ── CALLOUTS ───────────────────────── */
+.callout{border-radius:var(--rad);padding:1rem 1.25rem;margin:1rem 0;
+  display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.65}
+.callout .ci{font-size:19px;flex-shrink:0;margin-top:1px}
+.callout strong{display:block;margin-bottom:3px;font-weight:600}
+.callout.tip{background:var(--gl);border:1.5px solid rgba(45,90,61,.2);color:var(--ink2)}
+.callout.warn{background:var(--al);border:1.5px solid rgba(196,114,10,.2);color:var(--ink2)}
+.callout.info{background:var(--bl);border:1.5px solid rgba(26,74,107,.2);color:var(--ink2)}
+.callout.def{background:var(--pl);border:1.5px solid rgba(90,58,122,.2);color:var(--ink2)}
+.callout.err{background:var(--rl);border:1.5px solid rgba(184,50,50,.2);color:var(--ink2)}
+
+/* ── INTERACTIVE BOX ────────────────── */
+.ibox{background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  padding:1.75rem;margin-bottom:1.5rem}
+.ibox-title{font-family:var(--fd);font-size:1.25rem;font-weight:600;margin-bottom:.4rem}
+.ibox-sub{font-size:13px;color:var(--ink3);margin-bottom:1.25rem;line-height:1.55}
+.inp{font-family:var(--fm);font-size:15px;border:1.5px solid var(--rule);border-radius:var(--rad);
+  padding:10px 16px;background:var(--paper);color:var(--ink);outline:none;
+  transition:border-color .2s;width:100%}
+.inp:focus{border-color:var(--g)}
+.inp-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem}
+.inp-row .inp{flex:1;min-width:180px}
+.btn{font-family:var(--fb);font-size:14px;font-weight:600;padding:10px 24px;
+  border:none;border-radius:var(--rad);cursor:pointer;transition:all .18s;white-space:nowrap}
+.btn-p{background:var(--g);color:white}.btn-p:hover{background:var(--g2);transform:translateY(-1px)}
+.btn-s{background:var(--paper3);color:var(--ink);border:1.5px solid var(--rule)}
+.btn-s:hover{border-color:var(--ink3)}
+.btn-a{background:var(--a);color:white}.btn-a:hover{filter:brightness(1.1)}
+.btn-b{background:var(--b);color:white}.btn-b:hover{filter:brightness(1.2)}
+.rdisp{background:var(--ink);color:var(--paper);border-radius:var(--rad);padding:1rem 1.25rem;
+  font-family:var(--fm);font-size:13.5px;min-height:60px;display:flex;align-items:center;
+  line-height:1.7;white-space:pre-wrap}
+.rdisp .ok{color:#7DEBA0}.rdisp .step{color:#EBD07D}.rdisp .note{color:#7DB8EB}
+.rdisp .err{color:#EB7D7D}
+
+/* ── FILL-IN EXERCISE ───────────────── */
+.fill{background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  padding:1.4rem 1.5rem;margin-bottom:1.1rem}
+.fill-q{font-family:var(--fd);font-size:1rem;font-weight:600;margin-bottom:.9rem;line-height:1.45}
+.fill-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--fm);
+  font-size:15px;margin-bottom:11px}
+.blank{display:inline-block;border:none;border-bottom:2.5px solid var(--ink);background:transparent;
+  font-family:var(--fm);font-size:15px;text-align:center;outline:none;padding:2px 4px;
+  color:var(--g);transition:border-color .2s;min-width:70px}
+.blank:focus{border-color:var(--g)}
+.blank.c{border-color:var(--g);color:var(--g)}.blank.w{border-color:var(--r);color:var(--r)}
+.fb{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:var(--rad);display:none;line-height:1.6}
+.fb.show{display:block}
+.fb.c{background:var(--gl);color:var(--g)}.fb.w{background:var(--rl);color:var(--r)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+
+/* ── ACCORDION ──────────────────────── */
+.acc{margin-bottom:1.5rem}
+.acc-item{border:1.5px solid var(--rule);border-radius:var(--rad);margin-bottom:8px;overflow:hidden}
+.acc-hdr{width:100%;text-align:left;padding:14px 18px;background:var(--paper2);border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-family:var(--fb);font-size:14.5px;font-weight:600;color:var(--ink);transition:background .15s}
+.acc-hdr:hover{background:var(--paper3)}
+.acc-hdr .aic{font-size:18px;transition:transform .25s;color:var(--ink3);flex-shrink:0}
+.acc-item.open .aic{transform:rotate(45deg)}
+.acc-body{padding:0;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .2s;background:var(--paper)}
+.acc-item.open .acc-body{max-height:1200px;padding:1.25rem 1.5rem}
+
+/* ── SECTION HEADING ────────────────── */
+.h3{font-family:var(--fd);font-size:1.45rem;font-weight:600;margin:2.2rem 0 1rem;
+  display:flex;align-items:center;gap:10px}
+.h3:first-child{margin-top:0}
+.h3-line{flex:1;height:1px;background:var(--rule)}
+.h4{font-family:var(--fd);font-size:1.1rem;font-weight:600;margin:1.5rem 0 .7rem;color:var(--ink2)}
+
+/* ── TABLE ──────────────────────────── */
+.ctable{width:100%;border-collapse:collapse;margin:1rem 0;font-size:13.5px}
+.ctable th{font-family:var(--fb);font-weight:600;padding:11px 15px;text-align:left;
+  background:var(--ink);color:var(--paper);font-size:13px}
+.ctable th:first-child{border-radius:8px 0 0 0}.ctable th:last-child{border-radius:0 8px 0 0}
+.ctable td{padding:10px 15px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+.ctable tr:nth-child(even) td{background:var(--paper2)}
+.ctable tr:last-child td{border-bottom:none}
+.ctable .mf{font-family:var(--fm);font-size:12.5px}.ctable .tf{color:var(--g);font-weight:600}
+.ctable .tv{color:var(--b);font-weight:600}
+
+/* ── PROGRESS ────────────────────────── */
+.prog-wrap{background:var(--paper2);border:1px solid var(--rule);border-radius:var(--rad);
+  padding:1rem 1.25rem;display:flex;align-items:center;gap:16px;margin-bottom:2rem}
+.prog-lbl{font-size:12.5px;color:var(--ink3);white-space:nowrap;font-family:var(--fm)}
+.prog-bar{flex:1;height:7px;background:var(--paper3);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--g);border-radius:99px;transition:width .4s}
+.prog-pct{font-family:var(--fm);font-size:12px;color:var(--g);white-space:nowrap}
+
+/* ── CHIP TERMS ─────────────────────── */
+.term-vis{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:1rem;
+  background:var(--paper);border:1.5px dashed var(--rule);border-radius:var(--rad);
+  margin:1rem 0;min-height:60px}
+.chip{font-family:var(--fm);font-size:14px;padding:6px 13px;border-radius:8px;
+  border:1.5px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s;user-select:none}
+.chip:hover{transform:scale(1.06);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.chip.cg{background:rgba(45,90,61,.12);border-color:rgba(45,90,61,.3);color:var(--g)}
+.chip.cb{background:rgba(26,74,107,.12);border-color:rgba(26,74,107,.3);color:var(--b)}
+.chip.ca{background:rgba(196,114,10,.10);border-color:rgba(196,114,10,.25);color:var(--a)}
+.chip.cp{background:rgba(90,58,122,.10);border-color:rgba(90,58,122,.25);color:var(--p)}
+.chip.co{background:transparent;color:var(--ink3);border:none;padding:0 3px;font-size:17px;cursor:default}
+.chip.cr{background:rgba(184,50,50,.10);border-color:rgba(184,50,50,.25);color:var(--r)}
+.chip-info{font-size:13.5px;color:var(--ink2);padding:10px 14px;background:var(--paper3);
+  border-radius:8px;min-height:40px;transition:all .2s;font-style:italic;margin-top:4px;line-height:1.6}
+
+/* ── GRAPH CANVAS ───────────────────── */
+.graph-wrap{position:relative;background:var(--paper);border:1.5px solid var(--rule);
+  border-radius:var(--rad-lg);overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+
+/* ── BALANCE SCALE ──────────────────── */
+.scale-outer{background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  padding:1.5rem;text-align:center}
+.scale-svg-wrap{display:flex;justify-content:center;margin:1rem 0}
+.plates-row{display:flex;justify-content:center;gap:60px;margin-bottom:0.5rem}
+.plate-box{min-width:130px;min-height:54px;background:var(--paper);border:1.5px solid var(--rule);
+  border-radius:var(--rad);display:flex;flex-wrap:wrap;gap:5px;align-items:center;
+  justify-content:center;padding:8px;transition:all .3s}
+.pb{font-family:var(--fm);font-size:12px;padding:4px 9px;border-radius:6px;font-weight:500;
+  animation:popIn .25s ease}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.pb.g{background:var(--gl);color:var(--g)}.pb.b{background:var(--bl);color:var(--b)}
+.pb.a{background:var(--al);color:var(--a)}.pb.r{background:var(--rl);color:var(--r)}
+.scale-eq{font-family:var(--fm);font-size:14px;color:var(--ink3);margin:6px 0}
+.scale-status{font-family:var(--fm);font-size:13px;color:var(--g);min-height:24px;margin-top:8px}
+.scale-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+
+/* ── DRAG GAME ───────────────────────── */
+.drag-area{border:2px dashed var(--rule);border-radius:var(--rad-lg);padding:1.5rem;
+  min-height:80px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;transition:border-color .2s}
+.drag-area.over{border-color:var(--g);background:var(--gl)}
+.draggable{font-family:var(--fm);font-size:14px;padding:8px 14px;border-radius:8px;
+  cursor:grab;border:1.5px solid var(--rule);background:var(--paper);
+  transition:all .2s;user-select:none;display:inline-block}
+.draggable:active{cursor:grabbing;box-shadow:0 4px 12px rgba(0,0,0,.2);transform:scale(1.05)}
+.draggable.dragging{opacity:.4}
+.drag-label{font-family:var(--fm);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:8px}
+
+/* ── QUIZ INSIDE TAB ─────────────────── */
+.quiz-card{background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  padding:1.5rem;margin-bottom:1.1rem}
+.quiz-q{font-family:var(--fd);font-size:1.05rem;font-weight:600;margin-bottom:1rem;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:var(--paper);border:1.5px solid var(--rule);border-radius:var(--rad);
+  padding:10px 14px;cursor:pointer;font-size:14px;font-family:var(--fb);
+  display:flex;gap:9px;align-items:center;transition:all .15s;text-align:left;
+  border:none;width:100%;color:var(--ink)}
+.opt:hover:not(:disabled){border:1.5px solid var(--g);background:var(--gl)}
+.opt:disabled{cursor:not-allowed}
+.opt.correct{border:1.5px solid var(--g) !important;background:var(--gl);color:var(--g);font-weight:600}
+.opt.wrong{border:1.5px solid var(--r) !important;background:var(--rl);color:var(--r)}
+.opt.reveal{border:1.5px solid var(--g);background:var(--gl);opacity:.6}
+.opt-l{font-family:var(--fm);font-size:11px;background:var(--paper3);border-radius:4px;
+  padding:1px 7px;flex-shrink:0}
+.quiz-expl{margin-top:11px;background:var(--paper);border-left:3px solid var(--g);
+  border-radius:0 8px 8px 0;padding:10px 14px;font-size:13.5px;color:var(--ink2);
+  display:none;line-height:1.7}
+.quiz-expl.show{display:block;animation:fadeUp .25s ease}
+
+/* ── FORMULA CHEATSHEET ─────────────── */
+.fdisp{background:var(--ink);color:var(--paper);border-radius:var(--rad);padding:.9rem 1.4rem;
+  font-family:var(--fm);font-size:1.05rem;text-align:center;margin:.8rem 0;position:relative;overflow:hidden}
+.fdisp::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(255,255,255,.01) 3px,rgba(255,255,255,.01) 4px)}
+.fdisp span{position:relative;z-index:1}
+.fg{color:#7DEBA0}.fb_{color:#7DB8EB}.fa{color:#EBD07D}
+
+/* ── CHECKLIST ──────────────────────── */
+.chk-row{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14.5px;
+  padding:9px 13px;border-radius:var(--rad);border:1px solid var(--rule);
+  background:var(--paper);transition:background .15s;margin-bottom:7px}
+.chk-row:hover{background:var(--paper2)}
+.chk-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--g);cursor:pointer}
+
+/* ── FOOTER ──────────────────────────── */
+footer{text-align:center;padding:2rem;font-size:12px;color:var(--ink3);
+  border-top:1px solid var(--rule);font-family:var(--fm);letter-spacing:.03em}
+
+/* ── LAYOUT UTILS ───────────────────── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.divider{height:1.5px;background:var(--rule);margin:2.2rem 0}
+.lead{font-size:1.05rem;color:var(--ink2);margin-bottom:1.5rem;line-height:1.7}
+.mono{font-family:var(--fm);font-size:13px}
+
+/* ── NUMBER LINE ─────────────────────── */
+.numline-wrap{overflow-x:auto;padding:1rem 0}
+.numline-svg{display:block;min-width:400px}
+
+/* ── SLIDER PAIR ─────────────────────── */
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.slider-row label{font-family:var(--fm);font-size:13px;color:var(--ink2);min-width:60px}
+.slider-row input[type=range]{flex:1;accent-color:var(--g);height:4px}
+.slider-val{font-family:var(--fm);font-size:13px;color:var(--g);min-width:40px;text-align:right;font-weight:500}
+
+/* ── STEP-THROUGH ANIMATION ──────────── */
+.step-through{background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad-lg);
+  padding:1.5rem;margin-bottom:1.5rem}
+.step-through .steps-wrap{min-height:100px}
+.step-display{display:none;animation:fadeUp .3s ease both}
+.step-display.active{display:block}
+.step-nav{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.step-counter{font-family:var(--fm);font-size:12px;color:var(--ink3)}
+.step-dots{display:flex;gap:6px}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--paper3);border:1px solid var(--rule);
+  transition:all .2s}
+.step-dot.active{background:var(--g);border-color:var(--g)}
+
+/* ── RESPONSIVE ──────────────────────── */
+@media(max-width:680px){
+  .two-col,.three-col,.t-grid{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .hero{padding:2rem 1rem 0}
+  .hero-title{font-size:2.2rem}
+  .tab-btn{padding:11px 13px;font-size:12px}
+  .main{padding:1.5rem 1rem 3rem}
+  .sec-title{font-size:1.7rem}
+  .plates-row{gap:24px}
+  .plate-box{min-width:100px}
+}
+@media(max-width:480px){
+  .inp-row{flex-direction:column}
+  .btn-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eye">Moderne Wiskunde · VWO/Gymnasium · Klas 1B</div>
+    <h1 class="hero-title">Hoofdstuk 9<br><em>Formules &</em> Vergelijkingen</h1>
+    <p class="hero-desc">De meest complete digitale studiegids voor dit hoofdstuk. Interactieve uitleg, animaties, oefeningen met directe feedback en gereedschappen om alles te oefenen.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">§9.1 Termen & variabelen</span>
+      <span class="hero-tag">§9.2 Vereenvoudigen</span>
+      <span class="hero-tag">§9.3 Uitkomst berekenen</span>
+      <span class="hero-tag">§9.4 Formule opstellen</span>
+      <span class="hero-tag">§9.5 Vergelijkingen oplossen</span>
+      <span class="hero-tag">Samenvatting & proefwerktraining</span>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-t="0" onclick="switchTab(0)"><span class="tab-icon">🔤</span>Termen</button>
+      <button class="tab-btn" data-t="1" onclick="switchTab(1)"><span class="tab-icon">✂️</span>Vereenvoudigen</button>
+      <button class="tab-btn" data-t="2" onclick="switchTab(2)"><span class="tab-icon">🧮</span>Berekenen</button>
+      <button class="tab-btn" data-t="3" onclick="switchTab(3)"><span class="tab-icon">📐</span>Formule opstellen</button>
+      <button class="tab-btn" data-t="4" onclick="switchTab(4)"><span class="tab-icon">⚖️</span>Vergelijkingen</button>
+      <button class="tab-btn" data-t="5" onclick="switchTab(5)"><span class="tab-icon">📋</span>Samenvatting</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════
+  TAB 0 — TERMEN & VARIABELEN
+════════════════════════════════════════════════ -->
+<section class="tab-panel active" id="tab-0">
+
+  <div class="sec-hdr">
+    <div class="sec-icon" style="background:#EAF2EC">🔤</div>
+    <div>
+      <h2 class="sec-title">Termen &amp; variabelen</h2>
+      <p class="sec-sub">De bouwstenen van elke formule. Begrijp wat termen, variabelen en constanten zijn — en hoe je gelijksoortige termen herkent.</p>
+    </div>
+  </div>
+
+  <!-- Deep explanation -->
+  <div class="lead">In de wiskunde werken we met <strong>formules</strong> — wiskundige zinnen die een verband beschrijven tussen grootheden. Om formules te begrijpen moet je eerst de onderdelen kennen waaruit ze zijn opgebouwd.</div>
+
+  <div class="t-grid">
+    <div class="t-box g">
+      <div class="t-label">Definitie 1</div>
+      <h3 class="t-title">Term</h3>
+      <div class="t-body">
+        Een <strong>term</strong> is een stukje van een formule dat bij elkaar hoort. Termen worden gescheiden door een <code>+</code> of <code>−</code> teken.<br><br>
+        In <code>b = 5 + 7a − 18</code> zijn er <strong>drie termen</strong>:<br>
+        → <code>5</code> &nbsp;→ <code>7a</code> &nbsp;→ <code>18</code><br><br>
+        Het minteken <em>hoort bij de term die erop volgt</em>, maar de term zelf is <code>18</code>.
+      </div>
+    </div>
+    <div class="t-box b">
+      <div class="t-label">Definitie 2</div>
+      <h3 class="t-title">Variabele / veranderlijke</h3>
+      <div class="t-body">
+        Een <strong>variabele</strong> (ook: veranderlijke) is een letter waarvan de <em>waarde kan veranderen</em>.<br><br>
+        In <code>h = −3 + 4j</code> zijn <strong>h</strong> en <strong>j</strong> de variabelen.<br><br>
+        Je kiest zelf welke letter je gebruikt, maar kies logisch:<br>
+        <code>t</code> voor tijd, <code>l</code> voor lengte, <code>k</code> voor kosten.
+      </div>
+    </div>
+    <div class="t-box a">
+      <div class="t-label">Definitie 3</div>
+      <h3 class="t-title">Constante / coëfficiënt</h3>
+      <div class="t-body">
+        Een <strong>constante</strong> is een getal dat <em>niet verandert</em>.<br>
+        Een <strong>coëfficiënt</strong> is het getal vóór een variabele.<br><br>
+        In de term <code>7a</code>:<br>
+        → <code>7</code> is de <strong>coëfficiënt</strong><br>
+        → <code>a</code> is de <strong>variabele</strong><br><br>
+        In <code>−3 + 4j</code> is <code>−3</code> een constante.
+      </div>
+    </div>
+    <div class="t-box p">
+      <div class="t-label">Definitie 4</div>
+      <h3 class="t-title">Gelijksoortige termen</h3>
+      <div class="t-body">
+        Termen met <strong>precies dezelfde variabele</strong> heten gelijksoortig. Je kunt ze samentrekken.<br><br>
+        ✔ <code>5x</code> en <code>−2x</code> → gelijksoortig (beide <code>x</code>)<br>
+        ✔ <code>3</code> en <code>8</code> → gelijksoortig (beide constant)<br>
+        ✘ <code>5x</code> en <code>3y</code> → niet gelijksoortig<br>
+        ✘ <code>5x</code> en <code>3</code> → niet gelijksoortig
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive term explorer -->
+  <div class="h3"><span>Klikbare termverkenner</span><span class="h3-line"></span></div>
+
+  <div class="ex-card">
+    <div class="ex-hdr">
+      <span class="ex-badge badge-v">Interactief</span>
+      <span class="ex-q">Klik op een term in de formule om uitleg te zien</span>
+    </div>
+    <div class="ex-body">
+      <p style="font-size:14px;color:var(--ink2);margin-bottom:12px">Formule: <code class="mono">p = 60 − 4b + 8</code></p>
+      <div class="term-vis" id="tv0">
+        <span class="chip cb" onclick="ti('p is de <strong>uitkomstvariabele</strong>. De waarde van p hangt af van b.','ti0')">p</span>
+        <span class="chip co">=</span>
+        <span class="chip ca" onclick="ti('60 is een <strong>constante term</strong> — een getal zonder variabele. Het verandert nooit.','ti0')">60</span>
+        <span class="chip co">−</span>
+        <span class="chip cg" onclick="ti('4b is een <strong>variabele term</strong>. De coëfficiënt is 4, de variabele is b. 4b = 4 × b.','ti0')">4b</span>
+        <span class="chip co">+</span>
+        <span class="chip ca" onclick="ti('8 is een <strong>constante term</strong>. Let op: 60 en 8 zijn <strong>gelijksoortig</strong> — beide hebben geen variabele. Je kunt ze samentrekken: 60 + 8 = 68.','ti0')">8</span>
+      </div>
+      <div class="chip-info" id="ti0">← Klik op een term voor uitleg</div>
+      <div style="margin-top:1.25rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:13px">
+        <div style="background:var(--paper2);border-radius:8px;padding:10px">
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em">Alle termen</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip ca" style="font-size:12px">60</span><span class="chip cg" style="font-size:12px">4b</span><span class="chip ca" style="font-size:12px">8</span></div>
+        </div>
+        <div style="background:var(--paper2);border-radius:8px;padding:10px">
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em">Variabelen</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip cb" style="font-size:12px">p</span><span class="chip cg" style="font-size:12px">b</span></div>
+        </div>
+        <div style="background:var(--paper2);border-radius:8px;padding:10px">
+          <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em">Gelijksoortig</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip ca" style="font-size:12px">60 + 8</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second formula to explore -->
+  <div class="ex-card">
+    <div class="ex-hdr">
+      <span class="ex-badge badge-v">Interactief</span>
+      <span class="ex-q">Analyseer: <code class="mono">u = 5z − 4 − 4z + 8</code></span>
+    </div>
+    <div class="ex-body">
+      <div class="term-vis">
+        <span class="chip cb" onclick="ti('u is de uitkomstvariabele.','ti1')">u</span>
+        <span class="chip co">=</span>
+        <span class="chip cg" onclick="ti('5z: coëfficiënt 5, variabele z. Gelijksoortig met −4z!','ti1')">5z</span>
+        <span class="chip co">−</span>
+        <span class="chip ca" onclick="ti('−4 is een constante term. Gelijksoortig met +8 (beiden geen variabele). −4 + 8 = 4.','ti1')">4</span>
+        <span class="chip co">−</span>
+        <span class="chip cg" onclick="ti('−4z: coëfficiënt −4, variabele z. Gelijksoortig met 5z! Samen: 5z − 4z = 1z = z.','ti1')">4z</span>
+        <span class="chip co">+</span>
+        <span class="chip ca" onclick="ti('+8: constante term. Samen met −4: −4 + 8 = +4.','ti1')">8</span>
+      </div>
+      <div class="chip-info" id="ti1">← Klik op een term</div>
+      <div class="callout tip" style="margin-top:12px">
+        <span class="ci">💡</span>
+        <div><strong>Vereenvoudigd:</strong> <code class="mono">u = z + 4</code> — de gelijksoortige termen zijn samengetrokken!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sorting drag game -->
+  <div class="h3"><span>Sorteeruitdaging</span><span class="h3-line"></span></div>
+
+  <div class="ibox">
+    <div class="ibox-title">🎯 Sleep de termen naar de juiste groep</div>
+    <div class="ibox-sub">Sorteer de termen van de formule <code class="mono">k = 3x + 7 − 2x + 5 − x</code> in de juiste categorie.</div>
+
+    <div style="margin-bottom:1rem">
+      <div class="drag-label">Beschikbare termen — sleep ze naar de juiste vakken:</div>
+      <div id="dragSource" style="display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--paper);border-radius:var(--rad);border:1.5px solid var(--rule)">
+        <span class="draggable" draggable="true" data-type="var" data-val="3x" ondragstart="dstart(event)">3x</span>
+        <span class="draggable" draggable="true" data-type="const" data-val="7" ondragstart="dstart(event)">7</span>
+        <span class="draggable" draggable="true" data-type="var" data-val="-2x" ondragstart="dstart(event)">−2x</span>
+        <span class="draggable" draggable="true" data-type="const" data-val="5" ondragstart="dstart(event)">5</span>
+        <span class="draggable" draggable="true" data-type="var" data-val="-x" ondragstart="dstart(event)">−x</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="drag-label">Termen MET variabele (x-termen):</div>
+        <div class="drag-area" id="dropVar" ondragover="dover(event)" ondrop="ddrop(event,'var')"></div>
+      </div>
+      <div>
+        <div class="drag-label">Constante termen (geen variabele):</div>
+        <div class="drag-area" id="dropConst" ondragover="dover(event)" ondrop="ddrop(event,'const')"></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="checkDrag()">✓ Controleer</button>
+      <button class="btn btn-s" onclick="resetDrag()">↺ Reset</button>
+    </div>
+    <div id="dragResult" class="rdisp" style="margin-top:10px;display:none"></div>
+  </div>
+
+  <!-- Matching quiz -->
+  <div class="h3"><span>Oefenvragen</span><span class="h3-line"></span></div>
+
+  <div id="q-t0-0" class="quiz-card">
+    <div class="quiz-q">Hoeveel termen heeft de formule <code class="mono">q = −6b + 2b + 5 + 3b</code>?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-t0-0','4',false)"><span class="opt-l">A</span>2 termen</button>
+      <button class="opt" onclick="qans(this,'q-t0-0','4',false)"><span class="opt-l">B</span>3 termen</button>
+      <button class="opt" onclick="qans(this,'q-t0-0','4',true)"><span class="opt-l">C</span>4 termen</button>
+      <button class="opt" onclick="qans(this,'q-t0-0','4',false)"><span class="opt-l">D</span>5 termen</button>
+    </div>
+    <div class="quiz-expl" id="qe-t0-0">De termen zijn: <code class="mono">−6b</code>, <code class="mono">2b</code>, <code class="mono">5</code> en <code class="mono">3b</code> — dat zijn <strong>4 termen</strong>. Tel alles wat door een + of − gescheiden is.</div>
+  </div>
+
+  <div id="q-t0-1" class="quiz-card">
+    <div class="quiz-q">Welke twee termen in <code class="mono">18 − 3x − 27 + 7x = y</code> zijn gelijksoortig?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-t0-1','',false)"><span class="opt-l">A</span>18 en 3x</button>
+      <button class="opt" onclick="qans(this,'q-t0-1','',true)"><span class="opt-l">B</span>−3x en 7x</button>
+      <button class="opt" onclick="qans(this,'q-t0-1','',false)"><span class="opt-l">C</span>18 en −3x</button>
+      <button class="opt" onclick="qans(this,'q-t0-1','',false)"><span class="opt-l">D</span>7x en 18</button>
+    </div>
+    <div class="quiz-expl" id="qe-t0-1"><strong>−3x</strong> en <strong>7x</strong> hebben allebei de variabele x → gelijksoortig. <em>Ook</em> gelijksoortig: 18 en −27 (beide constant). Maar −3x en 18 hebben niet dezelfde variabele → niet gelijksoortig.</div>
+  </div>
+
+  <div id="q-t0-2" class="quiz-card">
+    <div class="quiz-q">Wat is de coëfficiënt van de term <code class="mono">−4b</code>?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-t0-2','',false)"><span class="opt-l">A</span>4</button>
+      <button class="opt" onclick="qans(this,'q-t0-2','',true)"><span class="opt-l">B</span>−4</button>
+      <button class="opt" onclick="qans(this,'q-t0-2','',false)"><span class="opt-l">C</span>b</button>
+      <button class="opt" onclick="qans(this,'q-t0-2','',false)"><span class="opt-l">D</span>−4b</button>
+    </div>
+    <div class="quiz-expl" id="qe-t0-2">De coëfficiënt is het <strong>getal vóór de variabele</strong>, inclusief het teken. In <code class="mono">−4b</code> is de coëfficiënt <strong>−4</strong>. Het minteken hoort erbij!</div>
+  </div>
+
+  <div id="q-t0-3" class="quiz-card">
+    <div class="quiz-q">Welke van de volgende termen is een constante term?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-t0-3','',false)"><span class="opt-l">A</span>7a</button>
+      <button class="opt" onclick="qans(this,'q-t0-3','',false)"><span class="opt-l">B</span>−3b</button>
+      <button class="opt" onclick="qans(this,'q-t0-3','',true)"><span class="opt-l">C</span>−14</button>
+      <button class="opt" onclick="qans(this,'q-t0-3','',false)"><span class="opt-l">D</span>0,5t</button>
+    </div>
+    <div class="quiz-expl" id="qe-t0-3">Een constante term heeft <strong>geen variabele</strong>. Alleen <code class="mono">−14</code> is puur een getal zonder letter → constante term.</div>
+  </div>
+
+  <div id="q-t0-4" class="quiz-card">
+    <div class="quiz-q">In de formule <code class="mono">s = 9,3d + 2,7d − 4 − 11d + 4</code> — welke termen zijn gelijksoortig met <code class="mono">9,3d</code>?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-t0-4','',false)"><span class="opt-l">A</span>−4 en 4</button>
+      <button class="opt" onclick="qans(this,'q-t0-4','',false)"><span class="opt-l">B</span>2,7d alleen</button>
+      <button class="opt" onclick="qans(this,'q-t0-4','',true)"><span class="opt-l">C</span>2,7d en −11d</button>
+      <button class="opt" onclick="qans(this,'q-t0-4','',false)"><span class="opt-l">D</span>Geen van de anderen</button>
+    </div>
+    <div class="quiz-expl" id="qe-t0-4"><code class="mono">2,7d</code> en <code class="mono">−11d</code> hebben allebei de variabele <code class="mono">d</code>, net als <code class="mono">9,3d</code>. De constante termen <code class="mono">−4</code> en <code class="mono">+4</code> zijn onderling gelijksoortig, maar niet met d-termen.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+  TAB 1 — FORMULES VEREENVOUDIGEN
+════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-1">
+
+  <div class="sec-hdr">
+    <div class="sec-icon" style="background:#E8F1F8">✂️</div>
+    <div>
+      <h2 class="sec-title">Formules vereenvoudigen</h2>
+      <p class="sec-sub">Schrijf formules zo kort mogelijk door het maalteken weg te laten en gelijksoortige termen samen te trekken.</p>
+    </div>
+  </div>
+
+  <div class="lead">Een formule schrijf je zo <strong>kort mogelijk</strong>. Dat maakt berekeningen sneller en overzichtelijker. Er zijn twee manieren om een formule korter te schrijven.</div>
+
+  <div class="t-grid">
+    <div class="t-box g">
+      <div class="t-label">Methode 1</div>
+      <h3 class="t-title">Maalteken weglaten</h3>
+      <div class="t-body">
+        Tussen een <strong>getal en een letter</strong> schrijf je het × niet meer.<br><br>
+        <code>3 × a</code> → <strong>3a</strong><br>
+        <code>−1 × p</code> → <strong>−p</strong> (nooit −1p!)<br>
+        <code>1 × b</code> → <strong>b</strong> (nooit 1b!)<br>
+        <code>0 × c</code> → <strong>0</strong><br>
+        <code>aantal × 0,25</code> → <strong>0,25a</strong><br><br>
+        Je kiest ook korte letters voor variabelen.
+      </div>
+    </div>
+    <div class="t-box b">
+      <div class="t-label">Methode 2</div>
+      <h3 class="t-title">Termen samentrekken</h3>
+      <div class="t-body">
+        Gelijksoortige termen tel je bij elkaar op of trek je van elkaar af.<br><br>
+        <code>5x + 3x = 8x</code><br>
+        <code>−4u + 3u = −1u = −u</code><br>
+        <code>7 − 12 = −5</code><br>
+        <code>3a − 3a = 0a = 0</code> (schrijf niet op!)<br><br>
+        Niet-gelijksoortige termen kun je <em>niet</em> samentrekken.
+      </div>
+    </div>
+    <div class="t-box r">
+      <div class="t-label">Veelgemaakte fouten</div>
+      <h3 class="t-title">Let hierop!</h3>
+      <div class="t-body">
+        ✘ <code>3x + 5 = 8x</code> — fout! Niet gelijksoortig.<br>
+        ✘ <code>1a</code> schrijf je als <strong>a</strong><br>
+        ✘ <code>−1a</code> schrijf je als <strong>−a</strong><br>
+        ✘ <code>0a</code> schrijf je als <strong>0</strong><br>
+        ✘ <code>5x + 3y</code> kan <strong>niet</strong> korter (x ≠ y)
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated step-through -->
+  <div class="h3"><span>Stap-voor-stap animatie</span><span class="h3-line"></span></div>
+
+  <div class="step-through" id="st0">
+    <div class="ibox-title">Vereenvoudig: <code class="mono">k = 4m + 7 − 3m + 9</code></div>
+    <div class="ibox-sub">Klik op "Volgende stap" om de oplossing stap voor stap te zien.</div>
+    <div class="steps-wrap">
+      <div class="step-display active" id="std0-0">
+        <div style="font-size:15px;color:var(--ink2);margin-bottom:12px">Begin met de oorspronkelijke formule:</div>
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">4m</span> + <span class="fb_">7</span> − <span class="fg">3m</span> + <span class="fb_">9</span></span></div>
+        <div class="callout info"><span class="ci">📖</span><div>Identificeer de gelijksoortige termen. De <span style="color:var(--g);font-weight:600">groene</span> termen bevatten m; de <span style="color:var(--b);font-weight:600">blauwe</span> termen zijn constanten.</div></div>
+      </div>
+      <div class="step-display" id="std0-1">
+        <div style="font-size:15px;color:var(--ink2);margin-bottom:12px">Groepeer de gelijksoortige termen bij elkaar:</div>
+        <div class="fdisp"><span><span class="fa">k</span> = (<span class="fg">4m</span> − <span class="fg">3m</span>) + (<span class="fb_">7</span> + <span class="fb_">9</span>)</span></div>
+        <div class="callout tip"><span class="ci">💡</span><div>Je mag de volgorde van termen omwisselen, zolang je de tekens (+ of −) meeneemt!</div></div>
+      </div>
+      <div class="step-display" id="std0-2">
+        <div style="font-size:15px;color:var(--ink2);margin-bottom:12px">Trek de gelijksoortige termen samen:</div>
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">1m</span> + <span class="fb_">16</span></span></div>
+        <div style="font-size:13.5px;color:var(--ink2);margin-top:10px">4m − 3m = <strong>1m</strong> &nbsp;|&nbsp; 7 + 9 = <strong>16</strong></div>
+      </div>
+      <div class="step-display" id="std0-3">
+        <div style="font-size:15px;color:var(--ink2);margin-bottom:12px">Schrijf 1m als m (coëfficiënt 1 schrijf je niet):</div>
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">m</span> + <span class="fb_">16</span></span></div>
+        <div class="ans" style="margin-top:12px">k = m + 16 &nbsp; ✓ Klaar!</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-s" onclick="stepPrev('std0',4)" id="st0-prev" disabled>← Vorige</button>
+      <button class="btn btn-p" onclick="stepNext('std0',4)" id="st0-next">Volgende stap →</button>
+      <div class="step-dots" id="st0-dots"></div>
+      <span class="step-counter" id="st0-ctr">Stap 1 / 4</span>
+    </div>
+  </div>
+
+  <div class="step-through" id="st1">
+    <div class="ibox-title">Vereenvoudig: <code class="mono">f = −4u + 7 + 3u − 7</code></div>
+    <div class="ibox-sub">Een formule die vereenvoudigt tot een heel eenvoudige uitkomst.</div>
+    <div class="steps-wrap">
+      <div class="step-display active" id="std1-0">
+        <div class="fdisp"><span><span class="fa">f</span> = <span class="fg">−4u</span> + <span class="fb_">7</span> + <span class="fg">3u</span> − <span class="fb_">7</span></span></div>
+        <div class="callout info"><span class="ci">📖</span><div>Twee paar gelijksoortige termen: u-termen en constanten.</div></div>
+      </div>
+      <div class="step-display" id="std1-1">
+        <div class="fdisp"><span><span class="fa">f</span> = (<span class="fg">−4u</span> + <span class="fg">3u</span>) + (<span class="fb_">7</span> − <span class="fb_">7</span>)</span></div>
+      </div>
+      <div class="step-display" id="std1-2">
+        <div class="fdisp"><span><span class="fa">f</span> = <span class="fg">−1u</span> + <span class="fb_">0</span></span></div>
+        <div style="font-size:13.5px;color:var(--ink2);margin-top:10px">−4u + 3u = −1u &nbsp;|&nbsp; 7 − 7 = 0</div>
+      </div>
+      <div class="step-display" id="std1-3">
+        <div class="fdisp"><span><span class="fa">f</span> = <span class="fg">−u</span></span></div>
+        <div class="ans" style="margin-top:12px">f = −u &nbsp; (−1u schrijf je als −u; 0 schrijf je niet op)</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-s" onclick="stepPrev('std1',4)" id="st1-prev" disabled>← Vorige</button>
+      <button class="btn btn-p" onclick="stepNext('std1',4)" id="st1-next">Volgende stap →</button>
+      <div class="step-dots" id="st1-dots"></div>
+      <span class="step-counter" id="st1-ctr">Stap 1 / 4</span>
+    </div>
+  </div>
+
+  <!-- Live simplifier tool -->
+  <div class="h3"><span>Live vereenvoudiger</span><span class="h3-line"></span></div>
+  <div class="ibox">
+    <div class="ibox-title">✂️ Typ een formule — zie de stappen live</div>
+    <div class="ibox-sub">Gebruik gewone letters. Bijv: <code class="mono">5x + 3 - 2x + 8</code> of <code class="mono">-4a + 7 + 3a - 7</code></div>
+    <div class="inp-row">
+      <input type="text" class="inp" id="simp-in" placeholder="Bijv: 5x + 3 - 2x + 8" oninput="liveSimplify()">
+    </div>
+    <div class="rdisp" id="simp-out"><span style="opacity:.4">Typ een formule hierboven...</span></div>
+  </div>
+
+  <!-- Practice -->
+  <div class="h3"><span>Oefenvragen</span><span class="h3-line"></span></div>
+
+  <div id="q-s0" class="quiz-card">
+    <div class="quiz-q">Vereenvoudig: <code class="mono">p = 3a − 4 − a + 6</code></div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-s0','',true)"><span class="opt-l">A</span>p = 2a + 2</button>
+      <button class="opt" onclick="qans(this,'q-s0','',false)"><span class="opt-l">B</span>p = 4a + 2</button>
+      <button class="opt" onclick="qans(this,'q-s0','',false)"><span class="opt-l">C</span>p = 2a − 2</button>
+      <button class="opt" onclick="qans(this,'q-s0','',false)"><span class="opt-l">D</span>p = 2a + 10</button>
+    </div>
+    <div class="quiz-expl" id="qe-s0">3a − a = <strong>2a</strong> en −4 + 6 = <strong>+2</strong>. Dus p = 2a + 2.</div>
+  </div>
+
+  <div id="q-s1" class="quiz-card">
+    <div class="quiz-q">Vereenvoudig: <code class="mono">s = 9,3d + 2,7d − 4 − 11d + 4</code></div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-s1','',true)"><span class="opt-l">A</span>s = d</button>
+      <button class="opt" onclick="qans(this,'q-s1','',false)"><span class="opt-l">B</span>s = 0</button>
+      <button class="opt" onclick="qans(this,'q-s1','',false)"><span class="opt-l">C</span>s = 12d</button>
+      <button class="opt" onclick="qans(this,'q-s1','',false)"><span class="opt-l">D</span>s = d − 8</button>
+    </div>
+    <div class="quiz-expl" id="qe-s1">(9,3 + 2,7 − 11)d = <strong>1d = d</strong> en −4 + 4 = <strong>0</strong>. Dus s = d. (1d schrijf je als d!)</div>
+  </div>
+
+  <div id="q-s2" class="quiz-card">
+    <div class="quiz-q">Hoe schrijf je <code class="mono">−1 × p + 2 × p − 3 × p</code> zo kort mogelijk?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-s2','',false)"><span class="opt-l">A</span>−6p</button>
+      <button class="opt" onclick="qans(this,'q-s2','',true)"><span class="opt-l">B</span>−2p</button>
+      <button class="opt" onclick="qans(this,'q-s2','',false)"><span class="opt-l">C</span>2p</button>
+      <button class="opt" onclick="qans(this,'q-s2','',false)"><span class="opt-l">D</span>4p</button>
+    </div>
+    <div class="quiz-expl" id="qe-s2">−1 + 2 − 3 = <strong>−2</strong>. Dus −2p. Maaltekens weglaten: −1p = −p, 2p, −3p → samen −2p.</div>
+  </div>
+
+  <div id="q-s3" class="quiz-card">
+    <div class="quiz-q">Kan de formule <code class="mono">g = 5t + 3</code> nog verder vereenvoudigd worden?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-s3','',false)"><span class="opt-l">A</span>Ja: g = 8t</button>
+      <button class="opt" onclick="qans(this,'q-s3','',false)"><span class="opt-l">B</span>Ja: g = 5(t + 3)</button>
+      <button class="opt" onclick="qans(this,'q-s3','',true)"><span class="opt-l">C</span>Nee, dit is al zo kort mogelijk</button>
+      <button class="opt" onclick="qans(this,'q-s3','',false)"><span class="opt-l">D</span>Ja: g = 8</button>
+    </div>
+    <div class="quiz-expl" id="qe-s3"><code class="mono">5t</code> en <code class="mono">3</code> zijn <strong>niet gelijksoortig</strong> (5t heeft variabele t, 3 niet). Je kunt ze niet samentrekken. De formule is al zo kort mogelijk!</div>
+  </div>
+
+  <!-- Fill-ins -->
+  <div class="fill">
+    <div class="fill-q">Vul in: <code class="mono">u = 2m + 3m − m − 2 − 4m</code> = ?</div>
+    <div class="fill-row">u = <input class="blank" id="sv0" type="text" placeholder="?" style="width:90px"></div>
+    <div class="btn-row">
+      <button class="btn btn-p" onclick="chkF('sv0','-2','Coëfficiënten optellen: 2+3−1−4 = 0. Dus 0m = 0, en de constante −2 blijft. u = −2')">Controleer</button>
+      <button class="btn btn-s" onclick="tog('hint-sv0')">Hint</button>
+    </div>
+    <div id="hint-sv0" style="display:none;font-size:13px;color:var(--ink3);margin-top:8px;font-style:italic">💡 Tel alle coëfficiënten op: 2 + 3 + (−1) + (−4) = ?</div>
+    <div class="fb" id="sv0-fb"></div>
+  </div>
+
+  <div class="fill">
+    <div class="fill-q">Vereenvoudig: <code class="mono">t = −½ × e − 6 × e + 4 + 6¾ × e + 2</code></div>
+    <div class="fill-row">t = <input class="blank" id="sv1" type="text" placeholder="?" style="width:120px"></div>
+    <div class="btn-row">
+      <button class="btn btn-p" onclick="chkF('sv1','0,25e + 6','e-termen: −0,5 − 6 + 6,75 = 0,25. Constanten: 4 + 2 = 6. Dus t = 0,25e + 6')">Controleer</button>
+    </div>
+    <div class="fb" id="sv1-fb"></div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+  TAB 2 — UITKOMST BEREKENEN
+════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-2">
+
+  <div class="sec-hdr">
+    <div class="sec-icon" style="background:#FEF3E2">🧮</div>
+    <div>
+      <h2 class="sec-title">Uitkomst berekenen</h2>
+      <p class="sec-sub">Gegeven een formule en een waarde voor de variabele: hoe bereken je stap voor stap de uitkomst?</p>
+    </div>
+  </div>
+
+  <div class="lead">Als je een formule hebt en de waarde van één variabele weet, kun je de andere berekenen. Dit heet <strong>invullen in een formule</strong>.</div>
+
+  <div class="t-grid">
+    <div class="t-box a">
+      <div class="t-label">Methode</div>
+      <h3 class="t-title">Invullen in 3 stappen</h3>
+      <div class="t-body">
+        <strong>Stap 1:</strong> Schrijf de formule op.<br>
+        <strong>Stap 2:</strong> Vervang de variabele door het getal.<br>
+        <strong>Stap 3:</strong> Reken uit (haakjes eerst, dan × en ÷, dan + en −).<br><br>
+        <strong>Tip:</strong> Schrijf tussenstappen altijd op — je vergeet anders minder snel een stap!
+      </div>
+    </div>
+    <div class="t-box p">
+      <div class="t-label">Rekenvolgorde (PMDAS)</div>
+      <h3 class="t-title">Eerst haakjes!</h3>
+      <div class="t-body">
+        <strong>P</strong>arentheses (haakjes)<br>
+        <strong>M</strong>achten (bijv. a²)<br>
+        <strong>D</strong>elingen<br>
+        <strong>A</strong>dditie / <strong>S</strong>ubstractie<br><br>
+        In de wiskunde: × en ÷ vóór + en −. Maar haakjes altijd allereerst!
+      </div>
+    </div>
+    <div class="t-box t">
+      <div class="t-label">Speciale gevallen</div>
+      <h3 class="t-title">Negatieve getallen</h3>
+      <div class="t-body">
+        Als je een negatief getal invult, gebruik dan haakjes:<br><br>
+        <code>l = 20 − 8t</code>, t = −2:<br>
+        <code>l = 20 − 8 × (−2)</code><br>
+        <code>l = 20 − (−16)</code><br>
+        <code>l = 20 + 16 = 36</code><br><br>
+        Min × min = plus!
+      </div>
+    </div>
+  </div>
+
+  <!-- Step-through for calculation -->
+  <div class="h3"><span>Stap-voor-stap voorbeeld</span><span class="h3-line"></span></div>
+
+  <div class="step-through">
+    <div class="ibox-title">Gegeven: <code class="mono">k = 15 + 0,25(a − 7)</code>. Bereken k als a = 17.</div>
+    <div class="ibox-sub">Dit is een formule met haakjes — let goed op de volgorde!</div>
+    <div class="steps-wrap">
+      <div class="step-display active" id="std2-0">
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">15</span> + <span class="fb_">0,25</span>(<span class="fa">a</span> − <span class="fg">7</span>)</span></div>
+        <div class="callout info"><span class="ci">📖</span><div>De formule voor autohuurkosten bij Cartake. We gaan berekenen voor a = 17 km.</div></div>
+      </div>
+      <div class="step-display" id="std2-1">
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">15</span> + <span class="fb_">0,25</span>(<span class="fa">17</span> − <span class="fg">7</span>)</span></div>
+        <div style="font-size:13.5px;color:var(--ink2);margin-top:10px">Stap 1: vervang a door 17.</div>
+      </div>
+      <div class="step-display" id="std2-2">
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">15</span> + <span class="fb_">0,25</span> × <span class="fa">10</span></span></div>
+        <div style="font-size:13.5px;color:var(--ink2);margin-top:10px">Stap 2: haakjes eerst → 17 − 7 = <strong>10</strong></div>
+      </div>
+      <div class="step-display" id="std2-3">
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">15</span> + <span class="fb_">2,5</span></span></div>
+        <div style="font-size:13.5px;color:var(--ink2);margin-top:10px">Stap 3: vermenigvuldigen → 0,25 × 10 = <strong>2,5</strong></div>
+      </div>
+      <div class="step-display" id="std2-4">
+        <div class="fdisp"><span><span class="fa">k</span> = <span class="fg">17,5</span></span></div>
+        <div class="ans" style="margin-top:12px">k = 17,5 → Een rit van 17 km kost €17,50</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-s" onclick="stepPrev('std2',5)" id="st2-prev" disabled>← Vorige</button>
+      <button class="btn btn-p" onclick="stepNext('std2',5)" id="st2-next">Volgende stap →</button>
+      <div class="step-dots" id="st2-dots"></div>
+      <span class="step-counter" id="st2-ctr">Stap 1 / 5</span>
+    </div>
+  </div>
+
+  <!-- Interactive calculator with slider -->
+  <div class="h3"><span>Interactieve rekenmachine</span><span class="h3-line"></span></div>
+  <div class="ibox">
+    <div class="ibox-title">📊 Formule + slider → zie de uitkomst veranderen</div>
+    <div class="ibox-sub">Kies een formule en schuif de waarde van a. Zie hoe de uitkomst verandert!</div>
+    <div style="margin-bottom:14px">
+      <select id="sliderFormula" onchange="updateSliderCalc()" class="inp" style="width:auto;font-size:14px;padding:8px 14px">
+        <option value="2.5*a+17">q = 2,5a + 17</option>
+        <option value="20-8*a">l = 20 − 8a</option>
+        <option value="45+0.5*a">b = 45 + 0,5a</option>
+        <option value="4.5+2.5*a">p = 4,5 + 2,5a</option>
+        <option value="15+0.25*(a-7)">k = 15 + 0,25(a − 7)</option>
+        <option value="1.5*a+28">g = 1,5a + 28</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label>a =</label>
+      <input type="range" id="sliderA" min="-20" max="100" value="4" oninput="updateSliderCalc()">
+      <span class="slider-val" id="sliderAVal">4</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
+      <div style="background:var(--ink);color:var(--paper);border-radius:var(--rad);padding:1rem 1.25rem;text-align:center">
+        <div style="font-family:var(--fm);font-size:11px;opacity:.5;margin-bottom:4px;letter-spacing:.08em">FORMULE</div>
+        <div style="font-family:var(--fm);font-size:15px" id="sliderFormulaDisp">q = 2,5 × 4 + 17</div>
+      </div>
+      <div style="background:var(--g);color:white;border-radius:var(--rad);padding:1rem 1.25rem;text-align:center">
+        <div style="font-family:var(--fm);font-size:11px;opacity:.7;margin-bottom:4px;letter-spacing:.08em">UITKOMST</div>
+        <div style="font-family:var(--fm);font-size:28px;font-weight:600" id="sliderResult">27</div>
+      </div>
+    </div>
+    <!-- Mini graph -->
+    <div style="margin-top:14px">
+      <canvas id="miniGraph" height="160" style="border-radius:var(--rad);border:1px solid var(--rule)"></canvas>
+    </div>
+  </div>
+
+  <!-- Quiz questions -->
+  <div class="h3"><span>Oefenvragen</span><span class="h3-line"></span></div>
+
+  <div id="q-c0" class="quiz-card">
+    <div class="quiz-q">Gegeven <code class="mono">l = 20 − 8t</code>. Wat is l als t = 2½?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-c0','',false)"><span class="opt-l">A</span>4</button>
+      <button class="opt" onclick="qans(this,'q-c0','',true)"><span class="opt-l">B</span>0</button>
+      <button class="opt" onclick="qans(this,'q-c0','',false)"><span class="opt-l">C</span>−4</button>
+      <button class="opt" onclick="qans(this,'q-c0','',false)"><span class="opt-l">D</span>40</button>
+    </div>
+    <div class="quiz-expl" id="qe-c0">l = 20 − 8 × 2,5 = 20 − 20 = <strong>0</strong>. De kaars is na 2½ uur helemaal opgebrand!</div>
+  </div>
+
+  <div id="q-c1" class="quiz-card">
+    <div class="quiz-q">Gegeven <code class="mono">g = 1,5a + 28</code>. Bereken g als a = 40.</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-c1','',false)"><span class="opt-l">A</span>68</button>
+      <button class="opt" onclick="qans(this,'q-c1','',true)"><span class="opt-l">B</span>88</button>
+      <button class="opt" onclick="qans(this,'q-c1','',false)"><span class="opt-l">C</span>58</button>
+      <button class="opt" onclick="qans(this,'q-c1','',false)"><span class="opt-l">D</span>98</button>
+    </div>
+    <div class="quiz-expl" id="qe-c1">g = 1,5 × 40 + 28 = <strong>60 + 28 = 88</strong>. Let op: eerst vermenigvuldigen, dan optellen.</div>
+  </div>
+
+  <div id="q-c2" class="quiz-card">
+    <div class="quiz-q">Gegeven <code class="mono">h = 3(t − 4) + 12</code>. Bereken h als t = 9.</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-c2','',false)"><span class="opt-l">A</span>12</button>
+      <button class="opt" onclick="qans(this,'q-c2','',false)"><span class="opt-l">B</span>15</button>
+      <button class="opt" onclick="qans(this,'q-c2','',true)"><span class="opt-l">C</span>27</button>
+      <button class="opt" onclick="qans(this,'q-c2','',false)"><span class="opt-l">D</span>39</button>
+    </div>
+    <div class="quiz-expl" id="qe-c2">h = 3(9−4) + 12 = 3 × 5 + 12 = <strong>15 + 12 = 27</strong>. Haakjes eerst: 9 − 4 = 5. Dan vermenigvuldigen: 3 × 5 = 15.</div>
+  </div>
+
+  <div id="q-c3" class="quiz-card">
+    <div class="quiz-q">Gegeven <code class="mono">b = 0,25a + 3,90</code>. Thomas levert 9 frisdrankflessen in. Hoeveel statiegeld krijgt hij?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-c3','',false)"><span class="opt-l">A</span>€3,90</button>
+      <button class="opt" onclick="qans(this,'q-c3','',true)"><span class="opt-l">B</span>€6,15</button>
+      <button class="opt" onclick="qans(this,'q-c3','',false)"><span class="opt-l">C</span>€5,15</button>
+      <button class="opt" onclick="qans(this,'q-c3','',false)"><span class="opt-l">D</span>€7,15</button>
+    </div>
+    <div class="quiz-expl" id="qe-c3">b = 0,25 × 9 + 3,90 = <strong>2,25 + 3,90 = 6,15</strong>. (Maar wacht: het krat chocolademelkflessen geeft extra — lees opgave 24 goed!)</div>
+  </div>
+
+  <div id="q-c4" class="quiz-card">
+    <div class="quiz-q">Gegeven <code class="mono">y = 7 − 4x</code>. Bereken y als x = −2.</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-c4','',false)"><span class="opt-l">A</span>−1</button>
+      <button class="opt" onclick="qans(this,'q-c4','',false)"><span class="opt-l">B</span>1</button>
+      <button class="opt" onclick="qans(this,'q-c4','',true)"><span class="opt-l">C</span>15</button>
+      <button class="opt" onclick="qans(this,'q-c4','',false)"><span class="opt-l">D</span>−15</button>
+    </div>
+    <div class="quiz-expl" id="qe-c4">y = 7 − 4 × (−2) = 7 − (−8) = 7 + 8 = <strong>15</strong>. Let op: min × min = plus!</div>
+  </div>
+
+  <!-- Free calculator -->
+  <div class="ibox" style="margin-top:1.5rem">
+    <div class="ibox-title">🔢 Vrije rekenmachine</div>
+    <div class="ibox-sub">Voer een formule en waarde in (gebruik <code class="mono">a</code> als variabele, <code class="mono">*</code> voor ×). Bijv: <code class="mono">2.5*a+17</code></div>
+    <div class="inp-row">
+      <input type="text" class="inp" id="calc-f" placeholder="Formule: bijv. 2.5*a+17" style="flex:2">
+      <input type="text" class="inp" id="calc-v" placeholder="a = ?" style="flex:1;min-width:90px">
+      <button class="btn btn-p" onclick="doCalc()">Bereken</button>
+    </div>
+    <div class="rdisp" id="calc-out"><span style="opacity:.4">Voer formule en waarde in...</span></div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+  TAB 3 — FORMULE OPSTELLEN
+════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-3">
+
+  <div class="sec-hdr">
+    <div class="sec-icon" style="background:#F0EAF8">📐</div>
+    <div>
+      <h2 class="sec-title">Formule opstellen</h2>
+      <p class="sec-sub">Van een tekst of context naar een wiskundige formule — en het verschil tussen een formule en een vergelijking.</p>
+    </div>
+  </div>
+
+  <div class="lead">Een formule beschrijft een <strong>verband</strong> tussen twee of meer grootheden. Als je een situatie begrijpt, kun je er altijd een formule voor schrijven. Het gaat om het herkennen van een <em>vast deel</em> en een <em>veranderlijk deel</em>.</div>
+
+  <div class="t-grid">
+    <div class="t-box p">
+      <div class="t-label">4 stappen</div>
+      <h3 class="t-title">Formule opstellen</h3>
+      <div class="t-body">
+        <strong>1.</strong> Kies letters voor variabelen<br>
+        <strong>2.</strong> Bepaal het vaste deel (beginhoeveelheid)<br>
+        <strong>3.</strong> Bepaal de verandering per eenheid<br>
+        <strong>4.</strong> Schrijf op: <code>uitkomst = vast ± verandering × var</code>
+      </div>
+    </div>
+    <div class="t-box t">
+      <div class="t-label">Formule vs. Vergelijking</div>
+      <h3 class="t-title">Het verschil</h3>
+      <div class="t-body">
+        <strong>Formule</strong>: 2+ variabelen, geeft verband weer<br>
+        → <code>k = 4,5 + 2,5a</code><br><br>
+        <strong>Vergelijking</strong>: 1 variabele, kun je oplossen<br>
+        → <code>4,5 + 2,5a = 19,5</code><br>
+        → Ontstaat door een uitkomst in te vullen!
+      </div>
+    </div>
+    <div class="t-box g">
+      <div class="t-label">Herkennen in tekst</div>
+      <h3 class="t-title">Sleutelwoorden</h3>
+      <div class="t-body">
+        Zoek naar woorden die de structuur verraden:<br><br>
+        <strong>"vast" / "eenmalig"</strong> → constante term<br>
+        <strong>"per dag/km/m³"</strong> → coëfficiënt × variabele<br>
+        <strong>"groeit/neemt toe"</strong> → optellen<br>
+        <strong>"brandt op/neemt af"</strong> → aftrekken
+      </div>
+    </div>
+  </div>
+
+  <!-- Rich comparison table -->
+  <div class="h3"><span>Formule vs. Vergelijking — overzicht</span><span class="h3-line"></span></div>
+  <div style="overflow-x:auto;margin-bottom:1.5rem">
+    <table class="ctable">
+      <thead><tr><th>Situatie</th><th>Formule</th><th>Vergelijking (bij ingevulde uitkomst)</th></tr></thead>
+      <tbody>
+        <tr><td>Taxi: €4,50 + €2,50/km</td><td class="mf tf">p = 4,5 + 2,5a</td><td class="mf tv">19,50 = 4,5 + 2,5a → a = 6 km</td></tr>
+        <tr><td>Kaars: 20 cm, −8 cm/uur</td><td class="mf tf">l = 20 − 8t</td><td class="mf tv">0 = 20 − 8t → t = 2,5 uur</td></tr>
+        <tr><td>Stickers: 240 + 12/week</td><td class="mf tf">s = 240 + 12w</td><td class="mf tv">336 = 240 + 12w → w = 8</td></tr>
+        <tr><td>Vitens: €45 + €0,50/m³</td><td class="mf tf">b = 45 + 0,5w</td><td class="mf tv">165 = 45 + 0,5w → w = 240 m³</td></tr>
+        <tr><td>Cartake: €50 + €0,10/km</td><td class="mf tf">k = 50 + 0,1a</td><td class="mf tv">110 = 50 + 0,1a → a = 600 km</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contextual examples accordion -->
+  <div class="h3"><span>Rijke contextopgaven — uitgewerkt</span><span class="h3-line"></span></div>
+  <div class="acc">
+
+    <div class="acc-item" onclick="togAcc(this)">
+      <button class="acc-hdr"><span>🚕 Taxibedrijf — vaste kosten + variabele kosten per km</span><span class="aic">+</span></button>
+      <div class="acc-body">
+        <p class="lead" style="font-size:14px">Een taxibedrijf rekent €4,50 instaptarief en vervolgens €2,50 per kilometer. Hoe stel je de formule op?</p>
+        <ol class="steps">
+          <li class="step"><span class="sn">1</span><span class="st">Variabelen kiezen: <span class="mc">p</span> = prijs (€), <span class="mc">a</span> = aantal km</span></li>
+          <li class="step"><span class="sn">2</span><span class="st">Vast deel (instaptarief): <span class="mc">€4,50</span></span></li>
+          <li class="step"><span class="sn">3</span><span class="st">Variabel deel: <span class="mc">€2,50 × a</span> = 2,5a</span></li>
+          <li class="step"><span class="sn">4</span><span class="st">Formule: <span class="mc">p = 4,5 + 2,5a</span></span></li>
+        </ol>
+        <div class="ans">p = 4,5 + 2,5a</div>
+        <div class="callout info"><span class="ci">📖</span><div><strong>Vergelijking opstellen:</strong> Je betaalt €19,50. Vergelijking: <code class="mono">4,5 + 2,5a = 19,5</code>. Oplossen: 2,5a = 15, a = 6 km.</div></div>
+        <div class="callout tip"><span class="ci">💡</span><div><strong>Context: Cartake</strong> rekent €50 vast + €0,10/km: <code class="mono">k = 50 + 0,1a</code>. Bij hoeveel km zijn ze even duur? Stel gelijk: <code class="mono">4,5 + 2,5a = 50 + 0,1a</code>.</div></div>
+      </div>
+    </div>
+
+    <div class="acc-item" onclick="togAcc(this)">
+      <button class="acc-hdr"><span>🕯️ Brandende kaars — dalende formule</span><span class="aic">+</span></button>
+      <div class="acc-body">
+        <p class="lead" style="font-size:14px">Een kaars is 20 cm lang en brandt 8 cm per uur weg. Stel de formule op voor lengte l na t uur.</p>
+        <ol class="steps">
+          <li class="step"><span class="sn">1</span><span class="st">Variabelen: <span class="mc">l</span> = lengte (cm), <span class="mc">t</span> = tijd (uur)</span></li>
+          <li class="step"><span class="sn">2</span><span class="st">Begin: <span class="mc">20 cm</span></span></li>
+          <li class="step"><span class="sn">3</span><span class="st">Afname per uur: <span class="mc">−8 cm</span> (min, want de kaars wordt korter!)</span></li>
+          <li class="step"><span class="sn">4</span><span class="st">Formule: <span class="mc">l = 20 − 8t</span></span></li>
+        </ol>
+        <div class="ans">l = 20 − 8t</div>
+        <div class="callout warn"><span class="ci">⚠️</span><div><strong>Na hoeveel uur is de kaars op?</strong> Stel de vergelijking: <code class="mono">0 = 20 − 8t</code> → 8t = 20 → t = 2,5 uur.</div></div>
+        <div class="callout info"><span class="ci">📖</span><div>Bereken l als t = 2½: l = 20 − 8 × 2,5 = 20 − 20 = <strong>0</strong>. Klopt! Na 2,5 uur is de kaars op.</div></div>
+      </div>
+    </div>
+
+    <div class="acc-item" onclick="togAcc(this)">
+      <button class="acc-hdr"><span>💧 Waterbedrijf Vitens — vastrecht + verbruik</span><span class="aic">+</span></button>
+      <div class="acc-body">
+        <p class="lead" style="font-size:14px">Vitens rekent €45 vastrecht per jaar en €0,50 per m³ water. Meerdere vragen uit het boek.</p>
+        <div class="ans">b = 45 + 0,5w</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div style="background:var(--paper2);border-radius:var(--rad);padding:1rem">
+            <div style="font-size:12px;color:var(--ink3);font-family:var(--fm);margin-bottom:6px">YOUSSEF (120 m³)</div>
+            <div style="font-family:var(--fm);font-size:13px">b = 45 + 0,5 × 120</div>
+            <div style="font-family:var(--fm);font-size:13px">b = 45 + 60 = <strong>€105</strong></div>
+          </div>
+          <div style="background:var(--paper2);border-radius:var(--rad);padding:1rem">
+            <div style="font-size:12px;color:var(--ink3);font-family:var(--fm);margin-bottom:6px">THOM (€165 betaald)</div>
+            <div style="font-family:var(--fm);font-size:13px">45 + 0,5w = 165</div>
+            <div style="font-family:var(--fm);font-size:13px">0,5w = 120 → w = <strong>240 m³</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item" onclick="togAcc(this)">
+      <button class="acc-hdr"><span>⛷️ Skioord Des Alpes — huurkosten chalet</span><span class="aic">+</span></button>
+      <div class="acc-body">
+        <p class="lead" style="font-size:14px">Standaard chalet €80/dag + €25 schoonmaak (eenmalig). Formule voor b bij a dagen.</p>
+        <div class="ans">b = 80a + 25</div>
+        <div class="callout err"><span class="ci">✘</span><div><strong>Foutieve formule van Wilhelm:</strong> <code class="mono">b = a + 0,5 × 80 + 25</code>. Dit klopt niet! De schoonmaakkosten (€25) zijn eenmalig (constante), maar de huur (€80) hangt wél af van het aantal dagen. De juiste formule is b = 80a + 25.</div></div>
+        <div class="callout tip"><span class="ci">💡</span><div>Bereken kosten voor 6 dagen: b = 80 × 6 + 25 = 480 + 25 = <strong>€505</strong></div></div>
+      </div>
+    </div>
+
+    <div class="acc-item" onclick="togAcc(this)">
+      <button class="acc-hdr"><span>🎿 Vakantiepark Bos en Hei — groepskosten</span><span class="aic">+</span></button>
+      <div class="acc-body">
+        <p class="lead" style="font-size:14px">Huur huisje: €230. Gas/licht: €15/persoon. Toeristenbelasting: €3/persoon. Passe-partout: €7/persoon.</p>
+        <ol class="steps">
+          <li class="step"><span class="sn">1</span><span class="st">Vast: <span class="mc">€230</span> (huisjeshuur)</span></li>
+          <li class="step"><span class="sn">2</span><span class="st">Per persoon: <span class="mc">€15 + €3 + €7 = €25</span></span></li>
+          <li class="step"><span class="sn">3</span><span class="st">Formule: <span class="mc">k = 230 + 25a</span></span></li>
+        </ol>
+        <div class="ans">k = 230 + 25a</div>
+        <div style="margin-top:12px;font-family:var(--fm);font-size:13px;color:var(--ink2)">
+          Bij k = 355: 230 + 25a = 355 → 25a = 125 → a = <strong>5 personen</strong><br>
+          Bij k = 525: 230 + 25a = 525 → 25a = 295 → a = 11,8 → <em>niet mogelijk (geen heel getal)</em>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Formula builder -->
+  <div class="h3"><span>Formule-bouwer</span><span class="h3-line"></span></div>
+  <div class="ibox">
+    <div class="ibox-title">🏗️ Stel zelf een formule op</div>
+    <div class="ibox-sub">Vul het vaste deel en de verandering per eenheid in. De formule wordt automatisch gegenereerd.</div>
+    <div class="inp-row">
+      <div style="flex:1;min-width:140px">
+        <div style="font-size:12px;color:var(--ink3);font-family:var(--fm);margin-bottom:4px">Uitkomstvariabele (bijv. k)</div>
+        <input type="text" class="inp" id="fb-out" placeholder="k" maxlength="3" value="k" oninput="buildFormula()">
+      </div>
+      <div style="flex:1;min-width:140px">
+        <div style="font-size:12px;color:var(--ink3);font-family:var(--fm);margin-bottom:4px">Vast deel (bijv. 50)</div>
+        <input type="number" class="inp" id="fb-vast" placeholder="50" value="50" oninput="buildFormula()">
+      </div>
+      <div style="flex:1;min-width:140px">
+        <div style="font-size:12px;color:var(--ink3);font-family:var(--fm);margin-bottom:4px">Verandering per eenheid</div>
+        <input type="number" class="inp" id="fb-change" placeholder="0.1" value="0.1" step="0.1" oninput="buildFormula()">
+      </div>
+      <div style="flex:1;min-width:140px">
+        <div style="font-size:12px;color:var(--ink3);font-family:var(--fm);margin-bottom:4px">Variabele (bijv. a)</div>
+        <input type="text" class="inp" id="fb-var" placeholder="a" maxlength="3" value="a" oninput="buildFormula()">
+      </div>
+    </div>
+    <div class="rdisp" id="fb-result" style="justify-content:center;font-size:18px"></div>
+  </div>
+
+  <!-- Quiz -->
+  <div class="h3"><span>Oefenvragen</span><span class="h3-line"></span></div>
+
+  <div id="q-f0" class="quiz-card">
+    <div class="quiz-q">Kees spaart 12 stickers per week. Hij heeft er al 240. Welke formule geeft het totaal s na w weken?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-f0','',true)"><span class="opt-l">A</span>s = 240 + 12w</button>
+      <button class="opt" onclick="qans(this,'q-f0','',false)"><span class="opt-l">B</span>s = 12 + 240w</button>
+      <button class="opt" onclick="qans(this,'q-f0','',false)"><span class="opt-l">C</span>s = 252w</button>
+      <button class="opt" onclick="qans(this,'q-f0','',false)"><span class="opt-l">D</span>s = 240w</button>
+    </div>
+    <div class="quiz-expl" id="qe-f0">Beginsituatie (240) + toename per week (12 × w). Formule: <strong>s = 240 + 12w</strong>. Na 8 weken: s = 240 + 96 = 336 ✓</div>
+  </div>
+
+  <div id="q-f1" class="quiz-card">
+    <div class="quiz-q">Is <code class="mono">p = 11 − 4q</code> een formule of een vergelijking?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-f1','',true)"><span class="opt-l">A</span>Formule (twee variabelen)</button>
+      <button class="opt" onclick="qans(this,'q-f1','',false)"><span class="opt-l">B</span>Vergelijking (één variabele)</button>
+      <button class="opt" onclick="qans(this,'q-f1','',false)"><span class="opt-l">C</span>Allebei</button>
+      <button class="opt" onclick="qans(this,'q-f1','',false)"><span class="opt-l">D</span>Geen van beide</button>
+    </div>
+    <div class="quiz-expl" id="qe-f1">Er zijn <strong>twee variabelen</strong> (p en q) → het is een <strong>formule</strong>. Het geeft het verband weer tussen p en q. Je kunt het niet oplossen zonder extra informatie.</div>
+  </div>
+
+  <div id="q-f2" class="quiz-card">
+    <div class="quiz-q">Kirsten haar groeit 12,5 mm per maand. Nu is het 10 cm. Ze wil 35 cm. Welke vergelijking hoort hierbij?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-f2','',false)"><span class="opt-l">A</span>10 + 12,5m = 35</button>
+      <button class="opt" onclick="qans(this,'q-f2','',true)"><span class="opt-l">B</span>10 + 1,25m = 35</button>
+      <button class="opt" onclick="qans(this,'q-f2','',false)"><span class="opt-l">C</span>12,5m = 35</button>
+      <button class="opt" onclick="qans(this,'q-f2','',false)"><span class="opt-l">D</span>10m + 1,25 = 35</button>
+    </div>
+    <div class="quiz-expl" id="qe-f2">12,5 mm = <strong>1,25 cm</strong>. Formule in cm: l = 10 + 1,25m. Vergelijking: <strong>10 + 1,25m = 35</strong>. Oplossen: 1,25m = 25, m = 20 maanden.</div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+  TAB 4 — VERGELIJKINGEN OPLOSSEN
+════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-4">
+
+  <div class="sec-hdr">
+    <div class="sec-icon" style="background:#E0F4F4">⚖️</div>
+    <div>
+      <h2 class="sec-title">Vergelijkingen oplossen</h2>
+      <p class="sec-sub">Een vergelijking heeft één variabele. Met de balans-methode vind je de exacte oplossing, stap voor stap.</p>
+    </div>
+  </div>
+
+  <div class="lead">Een vergelijking is als een <strong>weegschaal in evenwicht</strong>. Beide kanten zijn gelijk. Om de onbekende te vinden, voer je aan <em>beide kanten</em> dezelfde bewerking uit — zo blijft het evenwicht bewaard.</div>
+
+  <div class="t-grid">
+    <div class="t-box t">
+      <div class="t-label">Kernidee</div>
+      <h3 class="t-title">De weegschaal</h3>
+      <div class="t-body">
+        Een vergelijking staat voor een weegschaal in evenwicht. Wat je aan de ene kant doet, doe je ook aan de andere kant:<br><br>
+        <strong>Optellen</strong> → voeg gewicht toe aan beide kanten<br>
+        <strong>Aftrekken</strong> → verwijder gewicht van beide kanten<br>
+        <strong>Vermenigvuldigen/delen</strong> → beide kanten
+      </div>
+    </div>
+    <div class="t-box g">
+      <div class="t-label">Methode: bordjes</div>
+      <h3 class="t-title">Stappenplan</h3>
+      <div class="t-body">
+        <strong>1.</strong> Vereenvoudig gelijksoortige termen op elke kant<br>
+        <strong>2.</strong> Zet alle termen met de variabele aan één kant<br>
+        <strong>3.</strong> Zet alle constanten aan de andere kant<br>
+        <strong>4.</strong> Deel/vermenigvuldig om de variabele vrij te maken<br>
+        <strong>5.</strong> Controleer altijd!
+      </div>
+    </div>
+    <div class="t-box a">
+      <div class="t-label">Met haakjes</div>
+      <h3 class="t-title">Haakjes wegwerken</h3>
+      <div class="t-body">
+        Als er haakjes in de vergelijking staan, werk ze eerst weg via de distributieve eigenschap:<br><br>
+        <code>3(x + 4) = 3x + 12</code><br>
+        <code>2(u − 3) = 2u − 6</code><br>
+        <code>−2(x + 1) = −2x − 2</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated balance scale -->
+  <div class="h3"><span>Animerende weegschaal</span><span class="h3-line"></span></div>
+  <div class="scale-outer">
+    <div style="font-family:var(--fd);font-size:1.15rem;font-weight:600;margin-bottom:.5rem">Oplossen: <code class="mono" id="scaleEqTitle">2b + 6 = 20</code></div>
+    <div style="font-size:13px;color:var(--ink2);margin-bottom:1rem">Volg de stappen van de oplossing</div>
+    <div class="plates-row">
+      <div>
+        <div style="font-size:11px;font-family:var(--fm);color:var(--ink3);margin-bottom:6px;text-align:center">LINKERKANT</div>
+        <div class="plate-box" id="lPlate"><span class="pb g">2b</span><span class="pb a">+6</span></div>
+      </div>
+      <div style="display:flex;align-items:center;font-family:var(--fm);font-size:20px;color:var(--ink3);margin-top:20px">=</div>
+      <div>
+        <div style="font-size:11px;font-family:var(--fm);color:var(--ink3);margin-bottom:6px;text-align:center">RECHTERKANT</div>
+        <div class="plate-box" id="rPlate"><span class="pb b">20</span></div>
+      </div>
+    </div>
+    <!-- Beam visual -->
+    <div style="display:flex;justify-content:center;margin:8px 0">
+      <div style="width:240px;height:6px;background:var(--ink);border-radius:3px;position:relative">
+        <div style="position:absolute;left:50%;top:6px;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:16px solid var(--ink)"></div>
+      </div>
+    </div>
+    <div class="scale-eq" id="scaleEqDisp">2b + 6 = 20</div>
+    <div class="scale-btns">
+      <button class="btn btn-s" id="scBtn0" onclick="scaleGo(0)">Stap 1: Trek 6 af van beide kanten</button>
+      <button class="btn btn-s" id="scBtn1" onclick="scaleGo(1)" disabled>Stap 2: Deel beide kanten door 2</button>
+      <button class="btn btn-s" onclick="scaleReset()">↺ Reset</button>
+    </div>
+    <div class="scale-status" id="scStatus"></div>
+  </div>
+
+  <!-- Step-through for equations -->
+  <div class="h3"><span>Uitgewerkte voorbeelden</span><span class="h3-line"></span></div>
+
+  <div class="step-through">
+    <div class="ibox-title">Los op: <code class="mono">6a + 1700 − 9a = 125</code></div>
+    <div class="ibox-sub">Een vergelijking met gelijksoortige termen aan de linkerkant.</div>
+    <div class="steps-wrap">
+      <div class="step-display active" id="std3-0">
+        <div class="fdisp"><span><span class="fg">6a</span> + <span class="fb_">1700</span> − <span class="fg">9a</span> = <span class="fb_">125</span></span></div>
+        <div class="callout info"><span class="ci">📖</span><div>Links staan gelijksoortige termen (6a en −9a) — trek die eerst samen.</div></div>
+      </div>
+      <div class="step-display" id="std3-1">
+        <div class="fdisp"><span><span class="fg">−3a</span> + <span class="fb_">1700</span> = <span class="fb_">125</span></span></div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:8px">6a − 9a = <strong>−3a</strong></div>
+      </div>
+      <div class="step-display" id="std3-2">
+        <div class="fdisp"><span><span class="fg">−3a</span> = <span class="fb_">125</span> − <span class="fb_">1700</span></span></div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:8px">Trek 1700 af van beide kanten: −3a = 125 − 1700</div>
+      </div>
+      <div class="step-display" id="std3-3">
+        <div class="fdisp"><span><span class="fg">−3a</span> = <span class="fb_">−1575</span></span></div>
+      </div>
+      <div class="step-display" id="std3-4">
+        <div class="fdisp"><span><span class="fg">a</span> = <span class="fb_">525</span></span></div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:8px">Deel door −3: −1575 ÷ −3 = <strong>525</strong></div>
+        <div class="callout tip"><span class="ci">✓</span><div><strong>Controle:</strong> 6×525 + 1700 − 9×525 = 3150 + 1700 − 4725 = <strong>125</strong> ✓</div></div>
+        <div class="ans">a = 525</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-s" onclick="stepPrev('std3',5)" id="st3-prev" disabled>← Vorige</button>
+      <button class="btn btn-p" onclick="stepNext('std3',5)" id="st3-next">Volgende stap →</button>
+      <div class="step-dots" id="st3-dots"></div>
+      <span class="step-counter" id="st3-ctr">Stap 1 / 5</span>
+    </div>
+  </div>
+
+  <div class="step-through">
+    <div class="ibox-title">Los op: <code class="mono">2(u − 3) = 16</code></div>
+    <div class="ibox-sub">Een vergelijking met haakjes — werk de haakjes eerst weg.</div>
+    <div class="steps-wrap">
+      <div class="step-display active" id="std4-0">
+        <div class="fdisp"><span><span class="fb_">2</span>(<span class="fg">u</span> − <span class="fb_">3</span>) = <span class="fb_">16</span></span></div>
+        <div class="callout warn"><span class="ci">⚠️</span><div>Haakjes eerst wegwerken via distributie: 2 × (u − 3) = 2×u − 2×3</div></div>
+      </div>
+      <div class="step-display" id="std4-1">
+        <div class="fdisp"><span><span class="fb_">2</span><span class="fg">u</span> − <span class="fb_">6</span> = <span class="fb_">16</span></span></div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:8px">2×u = 2u &nbsp;en&nbsp; 2×3 = 6</div>
+      </div>
+      <div class="step-display" id="std4-2">
+        <div class="fdisp"><span><span class="fb_">2</span><span class="fg">u</span> = <span class="fb_">22</span></span></div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:8px">Tel 6 op bij beide kanten: 16 + 6 = 22</div>
+      </div>
+      <div class="step-display" id="std4-3">
+        <div class="fdisp"><span><span class="fg">u</span> = <span class="fb_">11</span></span></div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:8px">Deel door 2: 22 ÷ 2 = 11</div>
+        <div class="callout tip"><span class="ci">✓</span><div><strong>Controle:</strong> 2(11 − 3) = 2 × 8 = <strong>16</strong> ✓</div></div>
+        <div class="ans">u = 11</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-s" onclick="stepPrev('std4',4)" id="st4-prev" disabled>← Vorige</button>
+      <button class="btn btn-p" onclick="stepNext('std4',4)" id="st4-next">Volgende stap →</button>
+      <div class="step-dots" id="st4-dots"></div>
+      <span class="step-counter" id="st4-ctr">Stap 1 / 4</span>
+    </div>
+  </div>
+
+  <!-- Solver tool -->
+  <div class="h3"><span>Vergelijkingenoplosser</span><span class="h3-line"></span></div>
+  <div class="ibox">
+    <div class="ibox-title">⚖️ Los een vergelijking stap voor stap op</div>
+    <div class="ibox-sub">Gebruik <code class="mono">x</code> als variabele. Bijv: <code class="mono">3x + 7 = 22</code> of <code class="mono">2*(x-3) = 16</code></div>
+    <div class="inp-row">
+      <input type="text" class="inp" id="solve-in" placeholder="bijv. 3x + 7 = 22">
+      <button class="btn btn-p" onclick="doSolve()">Los op</button>
+    </div>
+    <div class="rdisp" id="solve-out"><span style="opacity:.4">Typ een vergelijking...</span></div>
+  </div>
+
+  <!-- Quizzes -->
+  <div class="h3"><span>Oefenvragen</span><span class="h3-line"></span></div>
+
+  <div id="q-v0" class="quiz-card">
+    <div class="quiz-q">Los op: <code class="mono">250 − 2m + 9m = 565</code></div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-v0','',false)"><span class="opt-l">A</span>m = 35</button>
+      <button class="opt" onclick="qans(this,'q-v0','',true)"><span class="opt-l">B</span>m = 45</button>
+      <button class="opt" onclick="qans(this,'q-v0','',false)"><span class="opt-l">C</span>m = 55</button>
+      <button class="opt" onclick="qans(this,'q-v0','',false)"><span class="opt-l">D</span>m = 65</button>
+    </div>
+    <div class="quiz-expl" id="qe-v0">Vereenvoudig: <strong>7m + 250 = 565</strong>. Dan: 7m = 315, m = <strong>45</strong>. Controle: 250 − 90 + 405 = 565 ✓</div>
+  </div>
+
+  <div id="q-v1" class="quiz-card">
+    <div class="quiz-q">Los op: <code class="mono">7 − 1,4y + 2,6y = −5</code></div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-v1','',true)"><span class="opt-l">A</span>y = −10</button>
+      <button class="opt" onclick="qans(this,'q-v1','',false)"><span class="opt-l">B</span>y = 10</button>
+      <button class="opt" onclick="qans(this,'q-v1','',false)"><span class="opt-l">C</span>y = −5</button>
+      <button class="opt" onclick="qans(this,'q-v1','',false)"><span class="opt-l">D</span>y = 5</button>
+    </div>
+    <div class="quiz-expl" id="qe-v1">Vereenvoudig: <strong>1,2y + 7 = −5</strong>. Dan: 1,2y = −12, y = <strong>−10</strong>. Controle: 7 − 1,4(−10) + 2,6(−10) = 7 + 14 − 26 = −5 ✓</div>
+  </div>
+
+  <div id="q-v2" class="quiz-card">
+    <div class="quiz-q">Kian heeft €20 spaargeld. Hij geeft €0,80 per dag uit. Na hoeveel dagen (d) is zijn spaargeld op?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-v2','',false)"><span class="opt-l">A</span>d = 16</button>
+      <button class="opt" onclick="qans(this,'q-v2','',true)"><span class="opt-l">B</span>d = 25</button>
+      <button class="opt" onclick="qans(this,'q-v2','',false)"><span class="opt-l">C</span>d = 20</button>
+      <button class="opt" onclick="qans(this,'q-v2','',false)"><span class="opt-l">D</span>d = 30</button>
+    </div>
+    <div class="quiz-expl" id="qe-v2">Vergelijking: <strong>20 − 0,8d = 0</strong>. Dan: 0,8d = 20, d = <strong>25</strong>. Na 25 dagen is hij door zijn spaargeld heen.</div>
+  </div>
+
+  <div id="q-v3" class="quiz-card">
+    <div class="quiz-q">Vergelijking: <code class="mono">43 + 3x = 88</code>. En: <code class="mono">6x − 2x + 14 − x = 29</code>. Hoe groot is de eerste oplossing gedeeld door de tweede?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-v3','',false)"><span class="opt-l">A</span>1</button>
+      <button class="opt" onclick="qans(this,'q-v3','',false)"><span class="opt-l">B</span>2</button>
+      <button class="opt" onclick="qans(this,'q-v3','',true)"><span class="opt-l">C</span>3</button>
+      <button class="opt" onclick="qans(this,'q-v3','',false)"><span class="opt-l">D</span>5</button>
+    </div>
+    <div class="quiz-expl" id="qe-v3">Vergelijking 1: 3x = 45 → x = <strong>15</strong>. Vergelijking 2: 3x + 14 = 29 → 3x = 15 → x = <strong>5</strong>. Verhouding: 15 ÷ 5 = <strong>3</strong>.</div>
+  </div>
+
+  <div id="q-v4" class="quiz-card">
+    <div class="quiz-q">Robert wil een spelcomputer van €399 kopen. Hij spaart minimaal €15 per week. Na minimaal hoeveel weken kan hij het kopen?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-v4','',false)"><span class="opt-l">A</span>26 weken</button>
+      <button class="opt" onclick="qans(this,'q-v4','',true)"><span class="opt-l">B</span>27 weken</button>
+      <button class="opt" onclick="qans(this,'q-v4','',false)"><span class="opt-l">C</span>20 weken</button>
+      <button class="opt" onclick="qans(this,'q-v4','',false)"><span class="opt-l">D</span>25 weken</button>
+    </div>
+    <div class="quiz-expl" id="qe-v4">15w ≥ 399 → w ≥ 26,6. Omdat je hele weken moet sparen, is het minimaal <strong>27 weken</strong>.</div>
+  </div>
+
+  <!-- Fill-ins -->
+  <div class="fill">
+    <div class="fill-q">Los op: <code class="mono">12w + 240 = 336</code> (Kees en zijn stickers)</div>
+    <div class="fill-row">w = <input class="blank" id="vf0" type="text" placeholder="? weken" style="width:100px"></div>
+    <div class="btn-row">
+      <button class="btn btn-p" onclick="chkF('vf0','8','12w = 96 → w = 8 weken. Controle: 12×8 + 240 = 96 + 240 = 336 ✓')">Controleer</button>
+    </div>
+    <div class="fb" id="vf0-fb"></div>
+  </div>
+
+  <div class="fill">
+    <div class="fill-q">Vitens: <code class="mono">45 + 0,5w = 165</code>. Hoeveel m³ water (w) heeft Thom gebruikt?</div>
+    <div class="fill-row">w = <input class="blank" id="vf1" type="text" placeholder="? m³" style="width:100px"></div>
+    <div class="btn-row">
+      <button class="btn btn-p" onclick="chkF('vf1','240','0,5w = 120 → w = 240 m³. Controle: 45 + 0,5×240 = 45 + 120 = 165 ✓')">Controleer</button>
+    </div>
+    <div class="fb" id="vf1-fb"></div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════
+  TAB 5 — SAMENVATTING
+════════════════════════════════════════════════ -->
+<section class="tab-panel" id="tab-5">
+
+  <div class="sec-hdr">
+    <div class="sec-icon" style="background:#F2ECE1">📋</div>
+    <div>
+      <h2 class="sec-title">Samenvatting H9</h2>
+      <p class="sec-sub">Alle leerdoelen, formules en trucs op één pagina. Je proefwerk-spiekbriefje.</p>
+    </div>
+  </div>
+
+  <!-- Progress tracker -->
+  <div class="prog-wrap">
+    <span class="prog-lbl">Voortgang leerdoelen</span>
+    <div class="prog-bar"><div class="prog-fill" id="chkProg" style="width:0%"></div></div>
+    <span class="prog-pct" id="chkPct">0 / 8</span>
+  </div>
+
+  <div class="t-grid">
+    <div class="t-box g">
+      <div class="t-label">§9.1 + §9.2 — Leerdoel 1</div>
+      <h3 class="t-title">Termen &amp; variabelen</h3>
+      <div class="t-body">
+        ✦ <strong>Term</strong>: stukje gescheiden door + of −<br>
+        ✦ <strong>Variabele</strong>: letter die kan veranderen<br>
+        ✦ <strong>Constante</strong>: vast getal<br>
+        ✦ <strong>Coëfficiënt</strong>: getal vóór variabele<br>
+        ✦ <strong>Gelijksoortig</strong>: zelfde variabele → samentrekken
+      </div>
+    </div>
+    <div class="t-box b">
+      <div class="t-label">§9.2 — Leerdoel 2</div>
+      <h3 class="t-title">Formules vereenvoudigen</h3>
+      <div class="t-body">
+        ✦ Maalteken weglaten: 3×a = <strong>3a</strong><br>
+        ✦ −1×a = <strong>−a</strong>, &nbsp; 1×a = <strong>a</strong><br>
+        ✦ 0×a = <strong>0</strong><br>
+        ✦ Gelijksoortige termen samentrekken<br>
+        ✦ 5x + 3y kan <em>niet</em> korter (x ≠ y)
+      </div>
+    </div>
+    <div class="t-box a">
+      <div class="t-label">§9.3 — Leerdoel 3</div>
+      <h3 class="t-title">Uitkomst berekenen</h3>
+      <div class="t-body">
+        ✦ Vul de gegeven waarde in voor de variabele<br>
+        ✦ <strong>Haakjes eerst</strong>, dan × en ÷, dan + en −<br>
+        ✦ Let op negatieve getallen!<br>
+        ✦ min × min = <strong>plus</strong><br>
+        ✦ Schrijf tussenstappen op
+      </div>
+    </div>
+    <div class="t-box p">
+      <div class="t-label">§9.4 — Leerdoel 4</div>
+      <h3 class="t-title">Formule opstellen</h3>
+      <div class="t-body">
+        ✦ Kies logische letters voor variabelen<br>
+        ✦ Vast deel + verandering × variabele<br>
+        ✦ Toename → +, afname → −<br>
+        ✦ <strong>Formule</strong>: 2+ variabelen (verband)<br>
+        ✦ <strong>Vergelijking</strong>: 1 variabele (oplossen)
+      </div>
+    </div>
+    <div class="t-box t">
+      <div class="t-label">§9.5 — Leerdoel 5</div>
+      <h3 class="t-title">Vergelijkingen oplossen</h3>
+      <div class="t-body">
+        ✦ Weegschaal: beide kanten gelijk behandelen<br>
+        ✦ Haakjes wegwerken (distributie)<br>
+        ✦ Gelijksoortige termen samentrekken<br>
+        ✦ Variabele isoleren (optellen/aftrekken/delen)<br>
+        ✦ <strong>Altijd controleren!</strong>
+      </div>
+    </div>
+    <div class="t-box r">
+      <div class="t-label">Veelgemaakte fouten</div>
+      <h3 class="t-title">Vermijd deze valkuilen</h3>
+      <div class="t-body">
+        ✘ 5x + 3 = 8x &nbsp; (niet gelijksoortig!)<br>
+        ✘ 1a schrijven &nbsp; (schrijf a)<br>
+        ✘ −1a schrijven &nbsp; (schrijf −a)<br>
+        ✘ Haakjes vergeten &nbsp; (eerst uitwerken!)<br>
+        ✘ Niet controleren &nbsp; (vul altijd terug in!)
+      </div>
+    </div>
+  </div>
+
+  <!-- Cheatsheet formulas -->
+  <div class="h3"><span>Contextformules — snel overzicht</span><span class="h3-line"></span></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:2rem">
+    <div style="background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad);padding:1.25rem">
+      <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Taxi / Auto</div>
+      <div class="fdisp"><span><span class="fg">k</span> = <span class="fb_">vast</span> + <span class="fa">tarief</span> × <span class="fg">a</span></span></div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:7px">k = kosten (€), a = km, vast = instaptarief</div>
+    </div>
+    <div style="background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad);padding:1.25rem">
+      <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Kaars / daling</div>
+      <div class="fdisp"><span><span class="fg">l</span> = <span class="fb_">begin</span> − <span class="fa">afname</span> × <span class="fg">t</span></span></div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:7px">l = lengte, t = tijd, begin = startlengte</div>
+    </div>
+    <div style="background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad);padding:1.25rem">
+      <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Sparen / stijging</div>
+      <div class="fdisp"><span><span class="fg">s</span> = <span class="fb_">begin</span> + <span class="fa">toename</span> × <span class="fg">w</span></span></div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:7px">s = saldo, w = weken</div>
+    </div>
+    <div style="background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad);padding:1.25rem">
+      <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Vastrecht + verbruik</div>
+      <div class="fdisp"><span><span class="fg">b</span> = <span class="fb_">vast</span> + <span class="fa">prijs</span> × <span class="fg">w</span></span></div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:7px">b = bedrag, w = verbruik (m³, kWh...)</div>
+    </div>
+    <div style="background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad);padding:1.25rem">
+      <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Groep / vaste + persoonsk.</div>
+      <div class="fdisp"><span><span class="fg">k</span> = <span class="fb_">vast</span> + <span class="fa">pp</span> × <span class="fg">a</span></span></div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:7px">k = kosten, a = personen, pp = kosten/persoon</div>
+    </div>
+    <div style="background:var(--paper2);border:1.5px solid var(--rule);border-radius:var(--rad);padding:1.25rem">
+      <div style="font-family:var(--fm);font-size:10px;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Schaatstraining / reeks</div>
+      <div class="fdisp"><span><span class="fg">t</span> = <span class="fb_">vast</span> + <span class="fa">ronde</span> × <span class="fg">r</span></span></div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:7px">t = totale tijd, r = ronden</div>
+    </div>
+  </div>
+
+  <!-- Proefwerk checklist -->
+  <div class="h3"><span>✅ Proefwerk checklist</span><span class="h3-line"></span></div>
+  <div class="ibox">
+    <div class="ibox-title">Ben jij klaar voor het proefwerk?</div>
+    <div style="margin-top:1rem" id="chkList"></div>
+  </div>
+
+  <!-- Mini proefwerk -->
+  <div class="h3"><span>🎯 Mini-proefwerk</span><span class="h3-line"></span></div>
+  <div id="q-m0" class="quiz-card">
+    <div class="quiz-q">[Combinatie] Gegeven <code class="mono">k = 230 + 25a</code>. Een groep betaalt €355. Hoeveel personen zijn er?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-m0','',false)"><span class="opt-l">A</span>4 personen</button>
+      <button class="opt" onclick="qans(this,'q-m0','',true)"><span class="opt-l">B</span>5 personen</button>
+      <button class="opt" onclick="qans(this,'q-m0','',false)"><span class="opt-l">C</span>6 personen</button>
+      <button class="opt" onclick="qans(this,'q-m0','',false)"><span class="opt-l">D</span>12 personen</button>
+    </div>
+    <div class="quiz-expl" id="qe-m0">Vergelijking: 230 + 25a = 355 → 25a = 125 → a = <strong>5</strong>. Controle: 230 + 125 = 355 ✓</div>
+  </div>
+
+  <div id="q-m1" class="quiz-card">
+    <div class="quiz-q">[Vereenvoudigen] Schrijf <code class="mono">t = −½ × e − 6 × e + 4 + 6¾ × e + 2</code> zo kort mogelijk.</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-m1','',true)"><span class="opt-l">A</span>t = 0,25e + 6</button>
+      <button class="opt" onclick="qans(this,'q-m1','',false)"><span class="opt-l">B</span>t = e + 6</button>
+      <button class="opt" onclick="qans(this,'q-m1','',false)"><span class="opt-l">C</span>t = 0,25e</button>
+      <button class="opt" onclick="qans(this,'q-m1','',false)"><span class="opt-l">D</span>t = 6,25e + 6</button>
+    </div>
+    <div class="quiz-expl" id="qe-m1">e-termen: −0,5 − 6 + 6,75 = <strong>0,25</strong>. Constanten: 4 + 2 = <strong>6</strong>. Dus t = 0,25e + 6.</div>
+  </div>
+
+  <div id="q-m2" class="quiz-card">
+    <div class="quiz-q">[Vergelijking] Philip betaalt bij Autohuur €40 + €0,25 per km boven 200. Bij Cartake: €50 + €0,10/km. Vanaf hoeveel km is Autohuur duurder?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-m2','',false)"><span class="opt-l">A</span>a = 200 km</button>
+      <button class="opt" onclick="qans(this,'q-m2','',false)"><span class="opt-l">B</span>a = 300 km</button>
+      <button class="opt" onclick="qans(this,'q-m2','',true)"><span class="opt-l">C</span>a = 400 km</button>
+      <button class="opt" onclick="qans(this,'q-m2','',false)"><span class="opt-l">D</span>a = 500 km</button>
+    </div>
+    <div class="quiz-expl" id="qe-m2">Autohuur >200: k = 40 + 0,25(a−200) = 0,25a − 10. Cartake: k = 50 + 0,1a. Gelijkstellen: 0,25a − 10 = 50 + 0,1a → 0,15a = 60 → a = <strong>400</strong>. Bij >400 km is Autohuur duurder.</div>
+  </div>
+
+  <div id="q-m3" class="quiz-card">
+    <div class="quiz-q">[Termen] Hoeveel gelijksoortige paren zijn er in <code class="mono">s = 9,3d + 2,7d − 4 − 11d + 4</code>?</div>
+    <div class="opts">
+      <button class="opt" onclick="qans(this,'q-m3','',false)"><span class="opt-l">A</span>1 paar</button>
+      <button class="opt" onclick="qans(this,'q-m3','',true)"><span class="opt-l">B</span>2 paren</button>
+      <button class="opt" onclick="qans(this,'q-m3','',false)"><span class="opt-l">C</span>3 paren</button>
+      <button class="opt" onclick="qans(this,'q-m3','',false)"><span class="opt-l">D</span>Geen paren</button>
+    </div>
+    <div class="quiz-expl" id="qe-m3">Paar 1: 9,3d, 2,7d en −11d zijn alle drie d-termen (dit zijn 3 gelijksoortige termen, dus 1 groep). Paar 2: −4 en +4 zijn beide constanten. Dat zijn <strong>2 groepen</strong> gelijksoortige termen.</div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>Moderne Wiskunde · Hoofdstuk 9 · VWO/Gymnasium Klas 1 · Noordhoff Uitgevers · Interactieve leerapp</footer>
+
+<script>
+/* ─────────────────────────────────────────────
+   TAB SWITCHING
+───────────────────────────────────────────── */
+function switchTab(i){
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  document.querySelectorAll('.tab-panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+  window.scrollTo({top:document.querySelector('.hero').offsetHeight-64,behavior:'smooth'});
+}
+
+/* ─────────────────────────────────────────────
+   TERM INFO POPUP
+───────────────────────────────────────────── */
+function ti(msg,id){document.getElementById(id).innerHTML=msg}
+
+/* ─────────────────────────────────────────────
+   ACCORDION
+───────────────────────────────────────────── */
+function togAcc(el){el.classList.toggle('open')}
+function tog(id){const e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none'}
+
+/* ─────────────────────────────────────────────
+   QUIZ ANSWER
+───────────────────────────────────────────── */
+function qans(btn,cardId,val,correct){
+  const card=document.getElementById(cardId);
+  card.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const btns=card.querySelectorAll('.opt');
+  btns.forEach(b=>{
+    if(b===btn){b.classList.add(correct?'correct':'wrong')}
+    else if(correct===false&&b!==btn){/* leave neutral */}
+  });
+  // reveal correct if wrong
+  if(!correct){
+    btns.forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(',true)')){b.classList.add('reveal')}});
+  }
+  const expl=document.getElementById('qe-'+cardId.replace('q-',''));
+  if(expl)expl.classList.add('show');
+}
+
+/* ─────────────────────────────────────────────
+   FILL-IN CHECK
+───────────────────────────────────────────── */
+function chkF(id,correct,explanation){
+  const inp=document.getElementById(id);
+  const fb=document.getElementById(id+'-fb');
+  const val=inp.value.trim().toLowerCase().replace(/\s/g,'').replace(',','.');
+  const ok=correct.toString().toLowerCase().split('|').some(c=>val===c.replace(/\s/g,'').replace(',','.'));
+  inp.className=inp.className.replace(/\bc\b|\bw\b/g,'')+(ok?' c':' w');
+  fb.className='fb show '+(ok?'c':'w');
+  fb.innerHTML=ok?'✓ Correct! '+explanation:'✗ Probeer opnieuw. Uitleg: '+explanation+' <strong>Antwoord: '+correct+'</strong>';
+}
+
+/* ─────────────────────────────────────────────
+   STEP-THROUGH SYSTEM
+───────────────────────────────────────────── */
+const stepState={};
+function initSteps(prefix,n){
+  if(stepState[prefix]!==undefined)return;
+  stepState[prefix]=0;
+  const dots=document.getElementById(prefix.replace('std','st')+'-dots');
+  if(dots){dots.innerHTML='';for(let i=0;i<n;i++){const d=document.createElement('div');d.className='step-dot'+(i===0?' active':'');dots.appendChild(d)}}
+}
+function stepNext(prefix,n){
+  initSteps(prefix,n);
+  const cur=stepState[prefix];
+  if(cur>=n-1)return;
+  document.getElementById(prefix+'-'+cur).classList.remove('active');
+  stepState[prefix]++;
+  document.getElementById(prefix+'-'+stepState[prefix]).classList.add('active');
+  updateStepUI(prefix,n);
+}
+function stepPrev(prefix,n){
+  initSteps(prefix,n);
+  const cur=stepState[prefix];
+  if(cur<=0)return;
+  document.getElementById(prefix+'-'+cur).classList.remove('active');
+  stepState[prefix]--;
+  document.getElementById(prefix+'-'+stepState[prefix]).classList.add('active');
+  updateStepUI(prefix,n);
+}
+function updateStepUI(prefix,n){
+  const cur=stepState[prefix];
+  const key=prefix.replace('std','st');
+  const prevBtn=document.getElementById(key+'-prev');
+  const nextBtn=document.getElementById(key+'-next');
+  const ctr=document.getElementById(key+'-ctr');
+  if(prevBtn)prevBtn.disabled=cur===0;
+  if(nextBtn)nextBtn.disabled=cur===n-1;
+  if(ctr)ctr.textContent='Stap '+(cur+1)+' / '+n;
+  const dots=document.getElementById(key+'-dots');
+  if(dots)dots.querySelectorAll('.step-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+// init all step-throughs
+['std0','std1','std2','std3','std4'].forEach((p,i)=>{
+  const n=[4,4,5,5,4][i];
+  initSteps(p,n);
+});
+
+/* ─────────────────────────────────────────────
+   LIVE SIMPLIFIER
+───────────────────────────────────────────── */
+function liveSimplify(){
+  const raw=document.getElementById('simp-in').value.trim();
+  const out=document.getElementById('simp-out');
+  if(!raw){out.innerHTML='<span style="opacity:.4">Typ een formule...</span>';return}
+  try{
+    const norm=raw.replace(/−/g,'-').replace(/\s+/g,'');
+    const tRx=/([+\-]?[0-9]*\.?[0-9]*[a-zA-Z]|[+\-]?[0-9]+\.?[0-9]*)/g;
+    const terms=norm.match(tRx);
+    if(!terms)throw 'Geen termen';
+    const varMap={};let con=0;const steps=[];
+    terms.forEach(t=>{
+      const vm=t.match(/^([+\-]?[0-9]*\.?[0-9]*)([a-zA-Z])$/);
+      const cm=t.match(/^([+\-]?[0-9]+\.?[0-9]*)$/);
+      if(vm){const c=vm[1]===''||vm[1]==='+'?1:vm[1]==='-'?-1:parseFloat(vm[1]);const l=vm[2];varMap[l]=(varMap[l]||0)+c;steps.push('<span class="step">'+t+' → variabele \''+l+'\', coëfficiënt '+c+'</span>')}
+      else if(cm){const v=parseFloat(cm[1]);con+=v;steps.push('<span class="step">'+t+' → constante '+v+'</span>')}
+    });
+    let res='';
+    Object.entries(varMap).forEach(([l,c])=>{
+      if(c===0)return;
+      const sign=res!==''?(c>0?' + ':' − '):(c<0?'−':'');
+      const ac=Math.abs(c);const cs=ac===1?'':ac;
+      res+=sign+cs+l;
+    });
+    if(con!==0){const sign=res!==''?(con>0?' + ':' − '):'';res+=sign+Math.abs(con)}
+    if(!res)res='0';
+    out.innerHTML=steps.join('\n')+'\n<span class="ok">→ Vereenvoudigd: '+res+'</span>';
+  }catch(e){out.innerHTML='<span class="err">Kan de formule niet verwerken. Gebruik bijv: 5x + 3 - 2x + 8</span>'}
+}
+
+/* ─────────────────────────────────────────────
+   SLIDER CALCULATOR + MINI GRAPH
+───────────────────────────────────────────── */
+const formulas={
+  '2.5*a+17':{label:'q = 2,5 × {a} + 17',disp:'q = 2,5a + 17'},
+  '20-8*a':{label:'l = 20 − 8 × {a}',disp:'l = 20 − 8a'},
+  '45+0.5*a':{label:'b = 45 + 0,5 × {a}',disp:'b = 45 + 0,5a'},
+  '4.5+2.5*a':{label:'p = 4,5 + 2,5 × {a}',disp:'p = 4,5 + 2,5a'},
+  '15+0.25*(a-7)':{label:'k = 15 + 0,25 × ({a} − 7)',disp:'k = 15 + 0,25(a − 7)'},
+  '1.5*a+28':{label:'g = 1,5 × {a} + 28',disp:'g = 1,5a + 28'}
+};
+function updateSliderCalc(){
+  const fKey=document.getElementById('sliderFormula').value;
+  const a=parseFloat(document.getElementById('sliderA').value);
+  document.getElementById('sliderAVal').textContent=a;
+  try{
+    const res=new Function('a','return '+fKey)(a);
+    const r=Math.round(res*100)/100;
+    document.getElementById('sliderResult').textContent=r;
+    const fd=formulas[fKey];
+    document.getElementById('sliderFormulaDisp').textContent=(fd?fd.label:'').replace('{a}',a);
+    drawMiniGraph(fKey,a);
+  }catch(e){}
+}
+function drawMiniGraph(fKey,curA){
+  const canvas=document.getElementById('miniGraph');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth||500;const H=160;
+  canvas.width=W;canvas.height=H;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#1C1A16';ctx.fillRect(0,0,W,H);
+  const fn=new Function('a','return '+fKey);
+  const aMin=-20,aMax=100;
+  // compute y range
+  let yMin=Infinity,yMax=-Infinity;
+  for(let a=aMin;a<=aMax;a+=1){try{const y=fn(a);if(isFinite(y)){yMin=Math.min(yMin,y);yMax=Math.max(yMax,y)}}catch{}}
+  const yPad=(yMax-yMin)*0.1||10;
+  yMin-=yPad;yMax+=yPad;
+  const toX=a=>((a-aMin)/(aMax-aMin))*(W-40)+20;
+  const toY=y=>H-20-((y-yMin)/(yMax-yMin))*(H-40);
+  // axes
+  ctx.strokeStyle='rgba(255,255,255,0.1)';ctx.lineWidth=1;
+  const y0=toY(0);if(y0>=0&&y0<=H){ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(W,y0);ctx.stroke()}
+  const x0=toX(0);if(x0>=0&&x0<=W){ctx.beginPath();ctx.moveTo(x0,0);ctx.lineTo(x0,H);ctx.stroke()}
+  // line
+  ctx.strokeStyle='#7DEBA0';ctx.lineWidth=2;ctx.beginPath();let first=true;
+  for(let a=aMin;a<=aMax;a+=0.5){
+    try{const y=fn(a);const px=toX(a),py=toY(y);
+    if(first){ctx.moveTo(px,py);first=false}else ctx.lineTo(px,py)}catch{}
+  }
+  ctx.stroke();
+  // current point
+  try{
+    const cy=fn(curA);const px=toX(curA),py=toY(cy);
+    ctx.fillStyle='#EBD07D';ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(235,208,125,0.15)';ctx.beginPath();ctx.arc(px,py,12,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#EBD07D';ctx.font='11px JetBrains Mono, monospace';
+    ctx.fillText('a='+curA+', uitkomst='+Math.round(cy*100)/100,px+10,py-8);
+  }catch{}
+}
+updateSliderCalc();
+
+/* ─────────────────────────────────────────────
+   FREE CALCULATOR
+───────────────────────────────────────────── */
+function doCalc(){
+  const f=document.getElementById('calc-f').value.trim();
+  const v=document.getElementById('calc-v').value.trim();
+  const out=document.getElementById('calc-out');
+  try{
+    const a=parseFloat(v);if(isNaN(a))throw 'Ongeldige waarde';
+    const res=new Function('a','return '+f.replace(/[^0-9a-zA-Z+\-*\/().]/g,''))(a);
+    if(!isFinite(res))throw 'Ongeldig resultaat';
+    out.innerHTML='<span class="step">Formule: '+f+'</span>\n<span class="step">a = '+a+'</span>\n<span class="ok">→ Uitkomst = '+Math.round(res*10000)/10000+'</span>';
+  }catch(e){out.innerHTML='<span class="err">Fout: '+e+'. Gebruik * voor × en a als variabele.</span>'}
+}
+
+/* ─────────────────────────────────────────────
+   EQUATION SOLVER
+───────────────────────────────────────────── */
+function doSolve(){
+  const raw=document.getElementById('solve-in').value.trim();
+  const out=document.getElementById('solve-out');
+  if(!raw){out.innerHTML='<span style="opacity:.4">Typ een vergelijking...</span>';return}
+  try{
+    if(!raw.includes('='))throw 'Geen = gevonden';
+    const parts=raw.split('=');if(parts.length!==2)throw 'Meer dan één =';
+    const expr='('+parts[0].trim()+')-('+parts[1].trim()+')';
+    const cleaned=expr.replace(/([0-9])([a-zA-Z])/g,'$1*$2').replace(/[a-zA-Z]/g,'x');
+    const f=xv=>{try{return new Function('x','return '+cleaned)(xv)}catch{return NaN}};
+    const f0=f(0),f1=f(1),slope=f1-f0;
+    if(Math.abs(slope)<1e-10){
+      out.innerHTML=Math.abs(f0)<1e-10?'<span class="ok">Elke waarde van x is een oplossing (identiteit)</span>':'<span class="err">Geen oplossing (tegenstrijdige vergelijking)</span>';return;
+    }
+    const sol=-f0/slope,r=Math.round(sol*10000)/10000;
+    const verified=Math.abs(f(sol))<0.01;
+    out.innerHTML='<span class="step">Vergelijking: '+parts[0].trim()+' = '+parts[1].trim()+'</span>\n<span class="step">Alle termen naar links; herschrijven als 0 = 0</span>\n<span class="ok">→ x = '+r+'</span>\n<span class="'+(verified?'ok':'note')+'">'+(verified?'Controle ✓ klopt!':'⚠ Controleer handmatig')+'</span>';
+  }catch(e){out.innerHTML='<span class="err">Fout: '+e+'</span>'}
+}
+
+/* ─────────────────────────────────────────────
+   BALANCE SCALE ANIMATION
+───────────────────────────────────────────── */
+function scaleGo(step){
+  const lp=document.getElementById('lPlate'),rp=document.getElementById('rPlate');
+  const st=document.getElementById('scStatus');
+  if(step===0){
+    lp.innerHTML='<span class="pb g">2b</span>';
+    rp.innerHTML='<span class="pb b">14</span>';
+    document.getElementById('scaleEqDisp').textContent='2b = 14';
+    st.textContent='− 6 van beide kanten: 2b + 6 − 6 = 20 − 6 → 2b = 14';
+    document.getElementById('scBtn0').disabled=true;
+    document.getElementById('scBtn1').disabled=false;
+  }else if(step===1){
+    lp.innerHTML='<span class="pb g">b</span>';
+    rp.innerHTML='<span class="pb b">7</span>';
+    document.getElementById('scaleEqDisp').textContent='b = 7';
+    st.textContent='÷ 2 van beide kanten: b = 7 ✓';
+    document.getElementById('scBtn1').disabled=true;
+  }
+}
+function scaleReset(){
+  document.getElementById('lPlate').innerHTML='<span class="pb g">2b</span><span class="pb a">+6</span>';
+  document.getElementById('rPlate').innerHTML='<span class="pb b">20</span>';
+  document.getElementById('scaleEqDisp').textContent='2b + 6 = 20';
+  document.getElementById('scStatus').textContent='';
+  document.getElementById('scBtn0').disabled=false;
+  document.getElementById('scBtn1').disabled=true;
+}
+
+/* ─────────────────────────────────────────────
+   DRAG AND DROP
+───────────────────────────────────────────── */
+let dragEl=null;
+function dstart(e){dragEl=e.target;e.target.classList.add('dragging');e.dataTransfer.effectAllowed='move'}
+function dover(e){e.preventDefault();e.currentTarget.classList.add('over')}
+function ddrop(e,type){
+  e.preventDefault();e.currentTarget.classList.remove('over');
+  if(!dragEl)return;
+  dragEl.classList.remove('dragging');
+  e.currentTarget.appendChild(dragEl);
+  dragEl=null;
+}
+document.addEventListener('dragend',()=>{
+  document.querySelectorAll('.drag-area').forEach(a=>a.classList.remove('over'));
+  if(dragEl)dragEl.classList.remove('dragging');
+});
+function checkDrag(){
+  const varArea=document.getElementById('dropVar');
+  const constArea=document.getElementById('dropConst');
+  const res=document.getElementById('dragResult');res.style.display='flex';
+  const varItems=[...varArea.querySelectorAll('.draggable')];
+  const constItems=[...constArea.querySelectorAll('.draggable')];
+  let ok=true;
+  varItems.forEach(i=>{if(i.dataset.type!=='var')ok=false});
+  constItems.forEach(i=>{if(i.dataset.type!=='const')ok=false});
+  if(varItems.length===0||constItems.length===0)ok=false;
+  if(ok){res.innerHTML='<span class="ok">✓ Perfect! x-termen: '+varItems.map(i=>i.dataset.val).join(', ')+'. Constanten: '+constItems.map(i=>i.dataset.val).join(', ')+'. Vereenvoudigd: k = '+varItems.reduce((s,i)=>{const c=parseFloat(i.dataset.val)||0;return s+c},0)+'x + '+constItems.reduce((s,i)=>s+parseInt(i.dataset.val),0)+'</span>'}
+  else{res.innerHTML='<span class="err">✗ Niet helemaal goed. Controleer of elke term in de juiste groep staat. x-termen zijn: 3x, −2x, −x. Constanten zijn: 7, 5.</span>'}
+}
+function resetDrag(){
+  const src=document.getElementById('dragSource');
+  const els=[...document.querySelectorAll('#dropVar .draggable,...#dropConst .draggable')];
+  els.forEach(e=>{e.style.background='';src.appendChild(e)});
+  document.getElementById('dragResult').style.display='none';
+}
+
+/* ─────────────────────────────────────────────
+   FORMULA BUILDER
+───────────────────────────────────────────── */
+function buildFormula(){
+  const out=document.getElementById('fb-out').value||'k';
+  const vast=document.getElementById('fb-vast').value;
+  const change=document.getElementById('fb-change').value;
+  const v=document.getElementById('fb-var').value||'a';
+  const c=parseFloat(change);
+  const fv=parseFloat(vast);
+  let formula=out+' = ';
+  if(!isNaN(fv)&&fv!==0){formula+=fv+(c>=0?' + ':' − ')}
+  else if(!isNaN(c)&&c<0){formula+=' −'}
+  if(!isNaN(c)&&c!==0)formula+=Math.abs(c)+v;
+  document.getElementById('fb-result').innerHTML='<span style="color:#7DEBA0;font-size:20px">'+formula+'</span>';
+}
+buildFormula();
+
+/* ─────────────────────────────────────────────
+   CHECKLIST
+───────────────────────────────────────────── */
+const chkItems=[
+  'Ik weet wat een term, variabele en coëfficiënt is',
+  'Ik kan gelijksoortige termen herkennen in een formule',
+  'Ik kan het maalteken weglaten (3×a = 3a)',
+  'Ik kan gelijksoortige termen samentrekken',
+  'Ik kan een uitkomst berekenen door invullen',
+  'Ik kan een formule opstellen uit een tekstbeschrijving',
+  'Ik weet het verschil tussen een formule en een vergelijking',
+  'Ik kan een lineaire vergelijking oplossen met de bordjes-methode',
+];
+function buildChk(){
+  const el=document.getElementById('chkList');
+  chkItems.forEach((item,i)=>{
+    const lbl=document.createElement('label');
+    lbl.className='chk-row';
+    lbl.innerHTML='<input type="checkbox" id="chk'+i+'" onchange="updChk()"> '+item;
+    el.appendChild(lbl);
+  });
+}
+function updChk(){
+  const done=document.querySelectorAll('#chkList input:checked').length;
+  const tot=chkItems.length;
+  document.getElementById('chkProg').style.width=Math.round(done/tot*100)+'%';
+  document.getElementById('chkPct').textContent=done+' / '+tot;
+}
+buildChk();
+
+/* ─────────────────────────────────────────────
+   ENTER KEY SUPPORT
+───────────────────────────────────────────── */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const id=e.target.id;
+  if(id==='simp-in')liveSimplify();
+  else if(id==='calc-v'||id==='calc-f')doCalc();
+  else if(id==='solve-in')doSolve();
+});
+
+/* RESIZE GRAPH */
+window.addEventListener('resize',()=>{if(document.getElementById('tab-2').classList.contains('active'))updateSliderCalc()});
+</script>
+</body>
+</html>
